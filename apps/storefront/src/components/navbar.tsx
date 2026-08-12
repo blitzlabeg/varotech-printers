@@ -7,7 +7,7 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Link, useLocation } from "@tanstack/react-router"
 import { EllipsisHorizontal, ChevronDown } from "@medusajs/icons"
 import { useTranslation } from "@/lib/i18n/context"
-import { productCategories } from "@/lib/data/catalog"
+import { productCategories, sparePartsCategories, inkCategories } from "@/lib/data/catalog"
 import { useState, useEffect } from "react"
 
 export const Navbar = () => {
@@ -84,6 +84,42 @@ export const Navbar = () => {
                   </NavigationMenu.Link>
                   <div className="max-h-[380px] overflow-y-auto mt-1">
                     {productCategories.map((cat) => (
+                      <NavigationMenu.Link key={cat} asChild>
+                        <a href={`${baseHref}/store`} className="block px-4 py-2.5 text-sm text-neutral-600 hover:bg-surface-1 hover:text-ink-0 rounded-xl transition-colors">
+                          {cat}
+                        </a>
+                      </NavigationMenu.Link>
+                    ))}
+                  </div>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+
+              {/* Spare parts dropdown */}
+              <NavigationMenu.Item className="relative">
+                <NavigationMenu.Trigger className="px-3.5 py-2 text-sm font-medium text-neutral-600 hover:text-ink-0 transition-colors flex items-center gap-1">
+                  قطع غيار <ChevronDown className="w-3.5 h-3.5" />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content className="absolute left-0 top-full mt-2 bg-white border border-border-1 shadow-xl rounded-2xl min-w-[280px] z-50 p-2">
+                  <div className="max-h-[380px] overflow-y-auto">
+                    {sparePartsCategories.map((cat) => (
+                      <NavigationMenu.Link key={cat} asChild>
+                        <a href={`${baseHref}/store`} className="block px-4 py-2.5 text-sm text-neutral-600 hover:bg-surface-1 hover:text-ink-0 rounded-xl transition-colors">
+                          {cat}
+                        </a>
+                      </NavigationMenu.Link>
+                    ))}
+                  </div>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+
+              {/* Inks/Toner dropdown */}
+              <NavigationMenu.Item className="relative">
+                <NavigationMenu.Trigger className="px-3.5 py-2 text-sm font-medium text-neutral-600 hover:text-ink-0 transition-colors flex items-center gap-1">
+                  أحبار <ChevronDown className="w-3.5 h-3.5" />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content className="absolute left-0 top-full mt-2 bg-white border border-border-1 shadow-xl rounded-2xl min-w-[280px] z-50 p-2">
+                  <div className="max-h-[380px] overflow-y-auto">
+                    {inkCategories.map((cat) => (
                       <NavigationMenu.Link key={cat} asChild>
                         <a href={`${baseHref}/store`} className="block px-4 py-2.5 text-sm text-neutral-600 hover:bg-surface-1 hover:text-ink-0 rounded-xl transition-colors">
                           {cat}

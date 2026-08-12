@@ -26,13 +26,13 @@ export const Button = ({
         size === "full" && "w-full",
         size === "fit" && "w-fit",
         {
-          "bg-zinc-800 text-white hover:bg-zinc-700 active:bg-zinc-600 border-transparent":
+          "bg-ink-0 text-white hover:bg-ink-1 active:bg-ink-2 border-transparent":
             variant === "primary",
-          "bg-white text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 border-zinc-900":
+          "bg-surface-0 text-text-100 hover:bg-surface-2 active:bg-surface-3 border-border-3":
             variant === "secondary",
           "bg-rose-500 text-white hover:bg-rose-600 active:bg-rose-900 border-transparent":
             variant === "danger",
-          "bg-transparent text-zinc-900 hover:bg-transparent active:bg-transparent border-transparent":
+          "bg-transparent text-text-100 hover:bg-transparent active:bg-transparent border-transparent":
             variant === "transparent",
         },
         className

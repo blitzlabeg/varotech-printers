@@ -71,7 +71,7 @@ const StripePaymentButton = ({
         disabled={notReady || completeOrderMutation.isPending}
         onClick={handlePayment}
         data-testid="place-order-button"
-        className={className}
+        className={`!bg-brand-500 hover:!bg-brand-400 !rounded-full ${className || ""}`}
       >
         Place Order
       </Button>
@@ -124,7 +124,7 @@ const ManualPaymentButton = ({
         disabled={notReady || submitting}
         onClick={handlePayment}
         data-testid="place-order-button"
-        className={className}
+        className={`!bg-brand-500 hover:!bg-brand-400 !rounded-full ${className || ""}`}
       >
         Place Order
       </Button>

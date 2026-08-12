@@ -116,7 +116,7 @@ const AddressStep = ({ cart, onNext }: AddressStepProps) => {
     <div className="flex flex-col gap-8">
       <form onSubmit={handleSubmit} className="flex flex-col gap-8">
         <div className="flex flex-col gap-2">
-          <h3 className="text-zinc-900 !text-base font-semibold">
+          <h3 className="text-text-100 !text-base font-semibold">
             Shipping Address
           </h3>
           {/* Shipping Address */}
@@ -144,7 +144,7 @@ const AddressStep = ({ cart, onNext }: AddressStepProps) => {
         {/* Billing Address (if different) */}
         {!sameAsBilling && (
           <div className="flex flex-col gap-2">
-            <h3 className="text-zinc-900 !text-base font-semibold">
+            <h3 className="text-text-100 !text-base font-semibold">
               Billing Address
             </h3>
             <AddressForm
@@ -169,13 +169,17 @@ const AddressStep = ({ cart, onNext }: AddressStepProps) => {
             placeholder="your@email.com"
             className="w-full"
           />
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-text-400">
             You'll receive order updates to this email.
           </p>
         </div>
 
         <div className="flex">
-          <Button type="submit" disabled={!isFormValid() || isSubmitting}>
+          <Button
+            type="submit"
+            disabled={!isFormValid() || isSubmitting}
+            className="!bg-brand-500 hover:!bg-brand-400 !rounded-full"
+          >
             Next
           </Button>
         </div>

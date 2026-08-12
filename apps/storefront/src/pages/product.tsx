@@ -135,7 +135,7 @@ const ProductDetails = () => {
           <div className="flex flex-col">
             <div className="sticky top-32 self-start w-full">
               {/* Product name - bigger at the top */}
-              <h1 className="text-4xl md:text-5xl font-display font-semibold text-neutral-900 mb-6 tracking-tight">
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-text-100 mb-6 tracking-tight">
                 {product.title}
               </h1>
 
@@ -151,8 +151,8 @@ const ProductDetails = () => {
 
               {/* Description below the actions */}
               {product.description && (
-                <div className="mb-8 pb-8 border-b border-neutral-200">
-                  <p className="text-neutral-700 leading-relaxed text-base">
+                <div className="mb-8 pb-8 border-b border-border-2">
+                  <p className="text-text-300 leading-relaxed text-base">
                     {product.description}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ const ProductDetails = () => {
               {/* Share Product */}
               <button
                 onClick={handleShare}
-                className="mt-6 flex items-center gap-2 text-sm font-medium text-neutral-900 hover:text-neutral-600 transition-colors"
+                className="mt-6 flex items-center gap-2 text-sm font-medium text-text-100 hover:text-text-400 transition-colors"
               >
                 <Share className="w-4 h-4" />
                 {copied ? "Link copied!" : "Share Product"}
@@ -175,15 +175,15 @@ const ProductDetails = () => {
 
         {/* Free Shipping & Returns Info Box */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div className="bg-neutral-50 p-8 rounded-lg">
-            <h3 className="text-lg font-semibold text-neutral-900 mb-3">Free Shipping</h3>
-            <p className="text-sm text-neutral-700 leading-relaxed">
+          <div className="bg-surface-1 p-8 rounded-2xl border border-border-1">
+            <h3 className="text-lg font-semibold text-text-100 mb-3">Free Shipping</h3>
+            <p className="text-sm text-text-300 leading-relaxed">
               Enjoy free standard shipping on all orders. Your items will be carefully packaged and delivered to your doorstep at no extra cost.
             </p>
           </div>
-          <div className="bg-neutral-50 p-8 rounded-lg">
-            <h3 className="text-lg font-semibold text-neutral-900 mb-3">Hassle-Free Returns</h3>
-            <p className="text-sm text-neutral-700 leading-relaxed">
+          <div className="bg-surface-1 p-8 rounded-2xl border border-border-1">
+            <h3 className="text-lg font-semibold text-text-100 mb-3">Hassle-Free Returns</h3>
+            <p className="text-sm text-text-300 leading-relaxed">
               Not completely satisfied? Return your unworn items within 30 days for a full refund. Free return shipping included.
             </p>
           </div>

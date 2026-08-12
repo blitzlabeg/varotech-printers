@@ -24,7 +24,7 @@ const defaultItems: AccordionItem[] = [
       <div className="space-y-2">
         <p>True to size - we recommend taking your normal size</p>
         <p>Relaxed, comfortable fit designed for all-day wear</p>
-        <p className="text-sm text-neutral-600 mt-4">
+        <p className="text-sm text-text-400 mt-4">
           <strong>Size Chart:</strong>
           <br />
           XS: Chest 31-33" | Waist 24-26"
@@ -49,7 +49,7 @@ const defaultItems: AccordionItem[] = [
         <p>
           <strong>Care:</strong> Machine wash cold, gentle cycle. Tumble dry low. Do not bleach or iron.
         </p>
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-text-400">
           Made with sustainable materials that feel good and do good.
         </p>
       </div>
@@ -78,16 +78,16 @@ export const ProductAccordions = ({ items = defaultItems }: ProductAccordionsPro
         <Accordion.Item
           key={item.id}
           value={item.id}
-          className="border-b border-neutral-200"
+          className="border-b border-border-2"
         >
           <Accordion.Trigger className="flex items-center justify-between w-full py-5 text-left group">
-            <span className="text-sm font-semibold text-neutral-900 uppercase tracking-wide">
+            <span className="text-sm font-semibold text-text-100 uppercase tracking-wide">
               {item.title}
             </span>
-            <ChevronDown className="w-5 h-5 text-neutral-600 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+            <ChevronDown className="w-5 h-5 text-text-400 transition-transform duration-200 group-data-[state=open]:rotate-180" />
           </Accordion.Trigger>
           <Accordion.Content className="overflow-hidden data-[state=open]:animate-accordion-open data-[state=closed]:animate-accordion-close">
-            <div className="pb-6 text-sm text-neutral-700 leading-relaxed">
+            <div className="pb-6 text-sm text-text-300 leading-relaxed">
               {typeof item.content === "string" ? <p>{item.content}</p> : item.content}
             </div>
           </Accordion.Content>

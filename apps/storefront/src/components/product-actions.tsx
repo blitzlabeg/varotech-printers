@@ -1,7 +1,6 @@
 import { DEFAULT_CART_DROPDOWN_FIELDS } from "@/components/cart"
 import ProductOptionSelect from "@/components/product-option-select"
 import ProductPrice from "@/components/product-price"
-import { Button } from "@/components/ui/button"
 import { useCartDrawer } from "@/lib/hooks/use-cart-drawer"
 import { useAddToCart } from "@/lib/hooks/use-cart"
 import { getVariantOptionsKeymap, isVariantInStock } from "@/lib/utils/product"
@@ -149,6 +148,7 @@ const ProductActions = memo(function ProductActions({
         variant={selectedVariant}
         priceProps={{
           textSize: "large",
+          textWeight: "plus",
         }}
       />
 
@@ -179,7 +179,7 @@ const ProductActions = memo(function ProductActions({
           <button
             onClick={() => setQuantity(Math.max(1, quantity - 1))}
             disabled={quantity <= 1 || !!disabled}
-            className="w-10 h-10 flex items-center justify-center border border-gray-300 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-10 h-10 flex items-center justify-center border border-border-3 hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
           >
             -
@@ -188,7 +188,7 @@ const ProductActions = memo(function ProductActions({
           <button
             onClick={() => setQuantity(quantity + 1)}
             disabled={!!disabled}
-            className="w-10 h-10 flex items-center justify-center border border-gray-300 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-10 h-10 flex items-center justify-center border border-border-3 hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
           >
             +
@@ -197,11 +197,10 @@ const ProductActions = memo(function ProductActions({
       </div>
 
       {/* Add to cart button */}
-      <Button
+      <button
         onClick={handleAddToCart}
         disabled={!inStock || !selectedVariant || !!disabled || !isValidVariant}
-        variant="primary"
-        className="w-full"
+        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-brand-500 hover:bg-brand-400 text-white rounded-full font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         data-testid="add-product-button"
       >
         {!selectedVariant
@@ -209,7 +208,7 @@ const ProductActions = memo(function ProductActions({
           : !inStock || !isValidVariant
             ? "Out of stock"
             : "Add to cart"}
-      </Button>
+      </button>
     </div>
   )
 })

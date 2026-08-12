@@ -68,6 +68,7 @@ const DeliveryStep = ({ cart, onNext, onBack }: DeliveryStepProps) => {
         <Button
           onClick={handleSubmit}
           disabled={!selectedOptionId || isSubmitting}
+          className="!bg-brand-500 hover:!bg-brand-400 !rounded-full"
         >
           Next
         </Button>

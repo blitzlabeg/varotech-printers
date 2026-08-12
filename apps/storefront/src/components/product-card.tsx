@@ -1,4 +1,4 @@
-import ProductPrice from "@/components/product-price"
+import { formatPrice } from "@/lib/utils/price"
 import { Thumbnail } from "@/components/ui/thumbnail"
 import { getCountryCodeFromPath } from "@/lib/utils/region"
 import { HttpTypes } from "@medusajs/types"
@@ -104,15 +104,18 @@ const ProductCard = ({ product, variant, selectedColor }: ProductCardProps) => {
     }
   }
 
+  const priceVariant = variant || product.variants?.[0]
+  const calculatedPrice = priceVariant?.calculated_price
+
   return (
     <Link
       to="/$countryCode/products/$handle"
       params={{ countryCode: countryCode || "us", handle: product.handle || "" }}
-      className="group flex flex-col w-full"
+      className="group flex flex-col w-full bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="aspect-square w-full overflow-hidden bg-[#F5F3F0] relative">
+      <div className="aspect-square w-full overflow-hidden bg-surface-2 relative">
         <Thumbnail
           thumbnail={primaryImage}
           alt={product.title}
@@ -125,15 +128,17 @@ const ProductCard = ({ product, variant, selectedColor }: ProductCardProps) => {
             className={`absolute inset-0 object-cover object-center w-full h-full transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
           />
         )}
+        {calculatedPrice && (
+          <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+            {formatPrice({ amount: calculatedPrice.calculated_amount, currency_code: calculatedPrice.currency_code })}
+          </span>
+        )}
       </div>
 
-      <div className="flex text-sm mt-3 justify-between items-start">
-        <span className="text-neutral-800 font-normal tracking-wide">{product.title}</span>
-        <ProductPrice
-          product={product}
-          variant={product.variants?.[0]}
-          className="text-neutral-600 font-normal ml-2 whitespace-nowrap"
-        />
+      <div className="p-4">
+        <h3 className="text-text-200 font-medium tracking-wide leading-snug group-hover:text-brand-600 transition-colors">
+          {product.title}
+        </h3>
       </div>
     </Link>
   )

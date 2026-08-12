@@ -25,9 +25,9 @@ export const RelatedProducts = ({
   }
 
   return (
-    <section className="py-24 bg-neutral-50">
+    <section className="py-24 bg-surface-1 border-y border-border-1">
       <div className="content-container">
-        <h2 className="text-2xl md:text-3xl font-display font-semibold text-neutral-900 mb-12 tracking-tight">
+        <h2 className="text-2xl md:text-3xl font-display font-bold text-text-100 mb-12 tracking-tight">
           {title}
         </h2>
 
@@ -40,9 +40,9 @@ export const RelatedProducts = ({
                 key={product.id}
                 to="/$countryCode/products/$handle"
                 params={{ countryCode: countryCode || "us", handle: product.handle || "" }}
-                className="group"
+                className="group block bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
               >
-                <div className="aspect-[3/4] bg-sand-50 mb-4 overflow-hidden">
+                <div className="aspect-[3/4] bg-surface-2 overflow-hidden relative">
                   {product.thumbnail ? (
                     <img
                       src={product.thumbnail}
@@ -51,22 +51,22 @@ export const RelatedProducts = ({
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <span className="text-neutral-300 text-xs">No Image</span>
+                      <span className="text-text-500 text-xs">No Image</span>
                     </div>
                   )}
-                </div>
-                <div className="text-center">
-                  <h3 className="text-sm font-medium text-neutral-900 mb-2 group-hover:text-neutral-600 transition-colors">
-                    {product.title}
-                  </h3>
                   {calculatedPrice && (
-                    <p className="text-sm text-neutral-600">
+                    <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
                       {formatPrice(
                         calculatedPrice.calculated_amount,
                         calculatedPrice.currency_code
                       )}
-                    </p>
+                    </span>
                   )}
+                </div>
+                <div className="p-4 text-center">
+                  <h3 className="text-sm font-medium text-text-100 mb-2 group-hover:text-brand-600 transition-colors">
+                    {product.title}
+                  </h3>
                 </div>
               </Link>
             )

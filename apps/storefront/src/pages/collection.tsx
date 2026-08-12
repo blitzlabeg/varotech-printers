@@ -1,5 +1,4 @@
 import ProductCard from "@/components/product-card"
-import { Button } from "@/components/ui/button"
 import { FilterBar } from "@/components/filters/filter-bar"
 import { useProducts } from "@/lib/hooks/use-products"
 import { useState, useMemo } from "react"
@@ -238,8 +237,10 @@ export const Collection = ({ collection, region }: CollectionProps) => {
   return (
     <>
       {/* Hero Banner */}
-      <div className="relative w-full h-[300px] md:h-[350px] mb-12 bg-[#a89a85] flex items-center justify-center pt-32">
-        <h1 className="text-5xl md:text-7xl font-display font-semibold text-white tracking-tight text-center leading-none">
+      <div className="relative w-full h-[300px] md:h-[350px] mb-12 bg-ink-0 flex items-center justify-center pt-32 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-500/20 blur-[120px]" />
+        <h1 className="relative z-10 text-5xl md:text-7xl font-display font-bold text-white tracking-tight text-center leading-none">
           {collection?.title || "Collection"}
         </h1>
       </div>
@@ -259,9 +260,9 @@ export const Collection = ({ collection, region }: CollectionProps) => {
 
       {/* Products */}
       {isFetching && filteredAndSortedItems.length === 0 ? (
-        <div className="text-neutral-600 py-12">Loading...</div>
+        <div className="text-text-400 py-12">Loading...</div>
       ) : filteredAndSortedItems.length === 0 ? (
-        <div className="text-neutral-600 py-12">No products found</div>
+        <div className="text-text-400 py-12">No products found</div>
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 py-8">
@@ -276,14 +277,13 @@ export const Collection = ({ collection, region }: CollectionProps) => {
 
           {hasNextPage && (
             <div className="flex justify-center mt-8">
-              <Button
+              <button
                 onClick={() => fetchNextPage()}
                 disabled={isFetchingNextPage}
-                variant="secondary"
-                className="px-8 py-3 uppercase text-xs font-semibold tracking-wider"
+                className="px-8 py-3 uppercase text-xs font-semibold tracking-wider bg-ink-0 hover:bg-ink-1 text-white rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isFetchingNextPage ? "Loading..." : "Load More"}
-              </Button>
+              </button>
             </div>
           )}
         </>

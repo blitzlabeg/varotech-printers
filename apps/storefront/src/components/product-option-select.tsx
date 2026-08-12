@@ -23,7 +23,7 @@ const ProductOptionSelect: React.FC<ProductOptionSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="text-sm">Select {title}</span>
+      <span className="text-sm text-text-400">Select {title}</span>
       <div
         className="flex flex-wrap justify-between gap-2"
         data-testid={dataTestId}
@@ -35,16 +35,16 @@ const ProductOptionSelect: React.FC<ProductOptionSelectProps> = ({
               onClick={() => updateOption(option.id, v)}
               key={v}
               className={clsx(
-                "border text-sm font-medium px-4 py-2.5 flex-1 rounded-base transition-all duration-200 ease-in-out",
+                "border text-sm font-medium px-4 py-2.5 flex-1 rounded-full transition-all duration-200 ease-in-out",
                 {
                   // Active state
-                  "border-zinc-900 bg-zinc-50 text-zinc-900 shadow-sm":
+                  "border-ink-0 bg-ink-0 text-white shadow-sm":
                     isActive,
                   // Default state
-                  "border-zinc-300 bg-zinc-50 text-zinc-600":
+                  "border-border-2 bg-surface-0 text-text-400":
                     !isActive,
                   // Hover states
-                  "hover:bg-zinc-100 hover:border-zinc-300 hover:text-zinc-900":
+                  "hover:bg-surface-1 hover:border-border-3 hover:text-text-100":
                     !isActive && !disabled,
                   // Disabled state
                   "opacity-50 cursor-not-allowed": disabled,

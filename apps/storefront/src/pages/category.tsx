@@ -1,5 +1,4 @@
 import ProductCard from "@/components/product-card"
-import { Button } from "@/components/ui/button"
 import { FilterBar } from "@/components/filters/filter-bar"
 import { useProducts } from "@/lib/hooks/use-products"
 import { useLoaderData } from "@tanstack/react-router"
@@ -271,7 +270,7 @@ const Category = () => {
     <div className="content-container pt-32 pb-12">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-4xl font-display font-semibold text-neutral-900 tracking-tight">
+        <h1 className="text-4xl font-display font-bold text-text-100 tracking-tight">
           {category?.name || "Category"}
         </h1>
       </div>
@@ -289,9 +288,9 @@ const Category = () => {
 
       {/* Products */}
       {isFetching && filteredAndSortedItems.length === 0 ? (
-        <div className="text-neutral-600 py-12">Loading...</div>
+        <div className="text-text-400 py-12">Loading...</div>
       ) : filteredAndSortedItems.length === 0 ? (
-        <div className="text-neutral-600 py-12">No products found</div>
+        <div className="text-text-400 py-12">No products found</div>
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 py-8">
@@ -306,14 +305,13 @@ const Category = () => {
 
           {hasNextPage && (
             <div className="flex justify-center mt-8">
-              <Button
+              <button
                 onClick={() => fetchNextPage()}
                 disabled={isFetchingNextPage}
-                variant="secondary"
-                className="px-8 py-3 uppercase text-xs font-semibold tracking-wider"
+                className="px-8 py-3 uppercase text-xs font-semibold tracking-wider bg-ink-0 hover:bg-ink-1 text-white rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isFetchingNextPage ? "Loading..." : "Load More"}
-              </Button>
+              </button>
             </div>
           )}
         </>

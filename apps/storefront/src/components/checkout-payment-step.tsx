@@ -81,7 +81,7 @@ const PaymentStep = ({ cart, onNext, onBack }: PaymentStepProps) => {
       {!paidByGiftcard && (availablePaymentMethods?.length ?? 0) > 0 && (
         <>
           {availablePaymentMethods.length === 0 && (
-            <p className="text-base font-medium text-zinc-600">
+            <p className="text-base font-medium text-text-400">
               No payment methods available
             </p>
           )}
@@ -109,11 +109,11 @@ const PaymentStep = ({ cart, onNext, onBack }: PaymentStepProps) => {
 
       {paidByGiftcard && (
         <div className="flex flex-col w-1/3">
-          <p className="text-base font-semibold text-zinc-900 mb-1">
+          <p className="text-base font-semibold text-text-100 mb-1">
             Payment method
           </p>
           <p
-            className="text-base font-semibold text-zinc-600"
+            className="text-base font-semibold text-text-400"
             data-testid="payment-method-summary"
           >
             Gift card
@@ -146,6 +146,7 @@ const PaymentStep = ({ cart, onNext, onBack }: PaymentStepProps) => {
             initiatePaymentSessionMutation.isPending
           }
           data-testid="submit-payment-button"
+          className="!bg-brand-500 hover:!bg-brand-400 !rounded-full"
         >
           {!activeSession && isStripeFunc(selectedPaymentMethod)
             ? "Enter card details"

@@ -46,10 +46,10 @@ export const Price = ({
     }
   }, [price, originalPrice, currencyCode])
   return (
-    <div className={clsx("flex flex-col text-zinc-900", className)}>
+    <div className={clsx("flex flex-col text-text-100", className)}>
       {originalPrice && (
         <p>
-          <span className="line-through text-zinc-600">
+          <span className="line-through text-text-500">
             {formattedSalePrice}
           </span>
         </p>
@@ -68,7 +68,7 @@ export const Price = ({
           "text-xl": textSize === "xlarge" && textWeight === "regular",
           "text-xl font-bold":
             textSize === "xlarge" && textWeight === "plus",
-          "text-blue-500": originalPrice,
+          "text-brand-600": originalPrice,
         })}
       >
         {type === "range" && "From "}
