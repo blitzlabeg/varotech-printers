@@ -1,7 +1,12 @@
 {
   "site": {
-    "title": "GEMY TECH - Copiers & Printers",
+    "title": "VARO TECH — Copiers & Printers",
     "tagline": "Sales & maintenance of document copiers and printers"
+  },
+  "topbar": {
+    "slogan": "Sales & maintenance of copiers and printers",
+    "login": "Login",
+    "language": "English"
   },
   "nav": {
     "home": "Home",
@@ -18,41 +23,151 @@
     "cart": "Shopping Cart",
     "checkout": "Checkout",
     "requestPrice": "Request Price",
-    "login": "Login"
+    "allProducts": "All Products"
   },
   "hero": {
-    "badge": "Authorized Dealer",
-    "title1": "Copiers & Printers",
-    "title2": "at the best prices",
-    "description": "Specialists in sales and maintenance of document copiers, digital printers, and engineering plotters with the latest technology.",
+    "badge": "Copiers • Printers • Plotters",
+    "line1": "Copiers and",
+    "line2": "printing",
+    "line3": "you can trust.",
+    "line4": "industrial.",
+    "description": "Certified suppliers of document copiers, digital printers, and engineering plotters — new and imported — with real warranty and maintenance.",
     "cta1": "Browse Products",
-    "cta2": "Contact Us"
+    "cta2": "Request a Price",
+    "stat1": "Machines Sold",
+    "stat2": "Trusted Clients",
+    "stat3": "Technical Support"
   },
   "home": {
-    "featured": "Featured Products",
-    "latest": "Latest Products",
-    "categories": "Categories",
-    "categoriesDesc": "Browse all categories",
-    "whyUs": "Why Choose GEMY TECH?",
-    "why1Title": "Extensive Experience",
-    "why1Desc": "Years of experience in copiers and printers",
-    "why2Title": "Competitive Prices",
-    "why2Desc": "Best prices in the Egyptian market",
-    "why3Title": "Full Technical Support",
-    "why3Desc": "After-sales service and periodic maintenance",
-    "why4Title": "Real Warranty",
-    "why4Desc": "Warranty on all machines",
-    "contactNow": "Contact Us Now"
+    "categoriesLabel": "01 — Categories",
+    "categoriesTitle1": "Everything your",
+    "categoriesTitle2": "industrial office needs.",
+    "viewAllCategories": "View all categories",
+    "browseSection": "Browse section",
+    "productsLabel": "02 — Products",
+    "productsTitle": "Picks from the warehouse.",
+    "allProducts": "All products",
+    "whyLabel": "03 — Why Us",
+    "whyTitle": "Engineering trust.",
+    "why1": { "title": "Field Experience", "desc": "Years of work in industrial copiers and printing." },
+    "why2": { "title": "Real Warranty", "desc": "Documented warranty on every machine we sell." },
+    "why3": { "title": "Full Maintenance", "desc": "24/7 technical support and periodic maintenance team." },
+    "why4": { "title": "Factory Prices", "desc": "Competitive direct prices with no middlemen." },
+    "ctaTitle": "Ready to upgrade your office?",
+    "ctaDesc": "Talk to our team about your needs — we recommend the right machine and the best price.",
+    "whatsapp": "WhatsApp: +201158729085",
+    "contactUs": "Contact Us"
+  },
+  "store": {
+    "catalog": "Catalog",
+    "title": "All Products",
+    "count": "products available",
+    "search": "Search for a product or model...",
+    "sortDefault": "Default sorting",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "all": "All",
+    "empty": "No products match your search",
+    "noResults": "No matching results",
+    "tryAnother": "Try another search term",
+    "minChars": "Type at least 3 characters to search",
+    "results": "results"
+  },
+  "product": {
+    "addToCart": "Add to Cart",
+    "quantity": "Quantity",
+    "share": "Share",
+    "description": "Description",
+    "related": "Related Products",
+    "requestPrice": "Request Price via WhatsApp"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "continue": "Continue Shopping"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "address": "Shipping Address",
+    "delivery": "Delivery",
+    "payment": "Payment",
+    "review": "Review",
+    "placeOrder": "Place Order",
+    "next": "Next",
+    "back": "Back"
+  },
+  "order": {
+    "confirmed": "Order Confirmed",
+    "thankYou": "Thank you for your order!"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "VARO TECH — your trusted partner in copiers and printers",
+    "storyTitle": "Our Story",
+    "story1": "VARO TECH specializes in the sale and maintenance of document copiers, digital printers, and engineering plotters with the latest global technology.",
+    "story2": "We serve companies, institutions, and individuals all over Egypt, providing original spare parts and high-quality inks.",
+    "story3": "Our team of specialized engineers and technicians is ready to provide technical support and maintenance services around the clock.",
+    "exp": "Years of Experience",
+    "clients": "Happy Clients",
+    "machines": "Machines Sold",
+    "support": "Technical Support",
+    "valuesTitle": "Our Values",
+    "v1": { "title": "Quality", "desc": "We only offer original certified products with a real warranty" },
+    "v2": { "title": "Speed", "desc": "Fast response and immediate execution of customer requests" },
+    "v3": { "title": "Integrity", "desc": "Full transparency in prices, specifications, and after-sales service" }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We are here to serve you — reach out anytime",
+    "callUs": "Call Us",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Working Hours",
+    "hoursValue": "Sat - Thu: 9 AM - 6 PM",
+    "formName": "Name",
+    "formEmail": "Email",
+    "formPhone": "Phone",
+    "formSubject": "Subject",
+    "formMessage": "Message",
+    "send": "Send",
+    "success": "Your message has been sent successfully",
+    "successDesc": "We will contact you as soon as possible",
+    "sendAnother": "Send another message",
+    "sales": "Sales",
+    "landline": "Landline"
+  },
+  "services": {
+    "title": "After-Sales Services",
+    "subtitle": "We are committed to excellent service after purchase",
+    "s1": { "title": "Technical Support", "desc": "Specialized technical support to solve all technical issues" },
+    "s2": { "title": "Periodic Maintenance", "desc": "Preventive maintenance to keep machines efficient" },
+    "s3": { "title": "Fault Reports", "desc": "Receive fault reports and respond quickly" },
+    "s4": { "title": "Service Manual", "desc": "Service and maintenance manuals for all machines" },
+    "s5": { "title": "Complaints & Suggestions", "desc": "Dedicated channels for complaints and suggestions" },
+    "s6": { "title": "Training", "desc": "Training your team to use machines efficiently" }
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "See photos of our machines and products"
   },
   "footer": {
     "about": "About Us",
     "quickLinks": "Quick Links",
     "products": "Products",
+    "categories": "Categories",
     "services": "Services",
     "contact": "Contact",
-    "description": "Specialists in sales and maintenance of all types of document copiers and printers",
+    "description": "Certified suppliers of document copiers, digital printers, and engineering plotters — new and imported.",
     "rights": "All rights reserved",
-    "callUs": "Call Us"
+    "callUs": "Call Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "hours": "Sat - Thu: 9 AM - 6 PM",
+    "region": "Region"
   },
   "common": {
     "addToCart": "Add to Cart",

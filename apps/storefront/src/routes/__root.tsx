@@ -31,7 +31,7 @@ export const Route = createRootRouteWithContext<{
       { rel: "stylesheet", href: appCss },
     ],
     meta: [
-      { title: "جيمي تك GEMY TECH - ماكينات تصوير وطباعة" },
+      { title: "جيمي تك VARO TECH - ماكينات تصوير وطباعة" },
       { name: "description", content: "متخصصون في بيع وصيانة ماكينات تصوير المستندات والطابعات الديجيتال وماكينات اللوحات الهندسية بأحدث التقنيات." },
       { charSet: "UTF-8" },
       {

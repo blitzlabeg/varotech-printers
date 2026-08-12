@@ -25,10 +25,9 @@ const Home = () => {
   const products = productsData?.pages?.[0]?.products || []
 
   return (
-    <div className="flex flex-col bg-white">
+    <div className="flex flex-col bg-surface-0">
       {/* ============ HERO ============ */}
       <section className="relative bg-ink-0 text-white overflow-hidden">
-        {/* subtle grid */}
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-500/20 blur-[120px]" />
 
@@ -36,19 +35,19 @@ const Home = () => {
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2.5 mb-10">
               <span className="h-2 w-2 rounded-full bg-brand-400 animate-pulse" />
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-300">Copiers • Printers • Plotters</span>
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-300">{t.hero.badge}</span>
             </div>
 
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-[0.95] tracking-tight">
-              ماكينات تصوير
+              {t.hero.line1}
               <br />
-              <span className="text-brand-400">وطباعة</span> بثقة
+              <span className="text-brand-400">{t.hero.line2}</span> {t.hero.line3}
               <br />
-              <span className="text-neutral-500">الصناعة.</span>
+              <span className="text-neutral-500">{t.hero.line4}</span>
             </h1>
 
             <p className="mt-8 text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
-              موردون معتمدون لماكينات تصوير المستندات والطباعة الديجيتال ولوحات الهندسية — جديدة واستيراد — مع ضمان وصيانة حقيقية.
+              {t.hero.description}
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
@@ -57,7 +56,7 @@ const Home = () => {
                 params={{ countryCode: cc }}
                 className="group inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all"
               >
-                تصفح المنتجات <ArrowRight className="w-5 h-5 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
+                {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -65,7 +64,7 @@ const Home = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors"
               >
-                اطلب سعر
+                {t.hero.cta2}
               </a>
             </div>
           </div>
@@ -73,9 +72,9 @@ const Home = () => {
           {/* Stats */}
           <div className="mt-16 grid grid-cols-3 max-w-2xl gap-6 border-t border-neutral-800 pt-8">
             {[
-              ["+500", "ماكينة مباعة"],
-              ["+1000", "عميل موثوق"],
-              ["24/7", "دعم فني"],
+              ["+500", t.hero.stat1],
+              ["+1000", t.hero.stat2],
+              ["24/7", t.hero.stat3],
             ].map(([v, l]) => (
               <div key={l}>
                 <div className="font-mono text-3xl md:text-4xl font-bold text-white">{v}</div>
@@ -99,17 +98,17 @@ const Home = () => {
 
       {/* ============ CATEGORIES (bento) ============ */}
       {categories && categories.length > 0 && (
-        <section className="py-24 bg-white">
+        <section className="py-24 bg-surface-0">
           <div className="content-container">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">01 — الأقسام</span>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-ink-0 tracking-tight">
-                  كل ما يحتاجه<br />مكتبك الصناعي.
+                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.categoriesLabel}</span>
+                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
+                  {t.home.categoriesTitle1}<br />{t.home.categoriesTitle2}
                 </h2>
               </div>
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-ink-0 transition-colors">
-                عرض كل الأقسام <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+                {t.home.viewAllCategories} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
 
@@ -124,15 +123,15 @@ const Home = () => {
                   }`}
                 >
                   <div className={`p-7 ${i === 0 ? 'h-full flex flex-col justify-end min-h-[280px]' : ''}`}>
-                    <span className={`font-mono text-xs ${i === 0 ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                    <span className={`font-mono text-xs ${i === 0 ? 'text-neutral-500' : 'text-text-400'}`}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <h3 className={`mt-3 text-xl font-bold ${i === 0 ? 'text-2xl md:text-3xl text-white' : 'text-ink-0 group-hover:text-brand-600 transition-colors'}`}>
+                    <h3 className={`mt-3 text-xl font-bold ${i === 0 ? 'text-2xl md:text-3xl text-white' : 'text-text-100 group-hover:text-brand-600 transition-colors'}`}>
                       {cat.name}
                     </h3>
                     {i === 0 && (
                       <span className="mt-4 inline-flex items-center gap-2 text-brand-400 font-medium">
-                        تصفح القسم <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                        {t.home.browseSection} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                       </span>
                     )}
                   </div>
@@ -149,13 +148,13 @@ const Home = () => {
           <div className="content-container">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">02 — المنتجات</span>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-ink-0 tracking-tight">
-                  مختارات من المخزن.
+                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.productsLabel}</span>
+                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
+                  {t.home.productsTitle}
                 </h2>
               </div>
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-ink-0 transition-colors">
-                كل المنتجات <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+                {t.home.allProducts} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
 
@@ -165,7 +164,7 @@ const Home = () => {
                   key={product.id}
                   to="/$countryCode/products/$handle"
                   params={{ countryCode: cc, handle: product.handle }}
-                  className="group bg-white rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
+                  className="group bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
                 >
                   <div className="aspect-[4/3] bg-surface-2 overflow-hidden flex items-center justify-center relative">
                     {product.thumbnail ? (
@@ -180,7 +179,7 @@ const Home = () => {
                     )}
                   </div>
                   <div className="p-5">
-                    <h3 className="font-bold text-ink-0 leading-snug group-hover:text-brand-600 transition-colors">{product.title}</h3>
+                    <h3 className="font-bold text-text-100 leading-snug group-hover:text-brand-600 transition-colors">{product.title}</h3>
                   </div>
                 </Link>
               ))}
@@ -189,25 +188,20 @@ const Home = () => {
         </section>
       )}
 
-      {/* ============ WHY US (numbered) ============ */}
-      <section className="py-24 bg-white">
+      {/* ============ WHY US ============ */}
+      <section className="py-24 bg-surface-0">
         <div className="content-container">
-          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">03 — لماذا نحن</span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-ink-0 tracking-tight mb-14">
-            هندسة الثقة.
+          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.whyLabel}</span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight mb-14">
+            {t.home.whyTitle}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border-1 overflow-hidden rounded-2xl border border-border-1">
-            {[
-              { n: "01", title: "خبرة ميدانية", desc: "سنوات من العمل في ماكينات التصوير والطباعة الصناعية." },
-              { n: "02", title: "ضمان حقيقي", desc: "ضمان موثق على كل ماكينة نبيعها." },
-              { n: "03", title: "صيانة متكاملة", desc: "فريق دعم فني وصيانة دورية على مدار الساعة." },
-              { n: "04", title: "أسعار المصنع", desc: "أسعار تنافسية مباشرة بدون وسطاء." },
-            ].map((f) => (
-              <div key={f.n} className="bg-white p-8 hover:bg-ink-0 hover:text-white transition-colors duration-300 group">
-                <span className="font-mono text-sm text-brand-600 group-hover:text-brand-400">{f.n}</span>
+            {[t.home.why1, t.home.why2, t.home.why3, t.home.why4].map((f, i) => (
+              <div key={i} className="bg-surface-0 p-8 hover:bg-ink-0 hover:text-white transition-colors duration-300 group">
+                <span className="font-mono text-sm text-brand-600 group-hover:text-brand-400">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-3 text-lg font-bold">{f.title}</h3>
-                <p className="mt-2 text-sm text-neutral-500 group-hover:text-neutral-400 leading-relaxed">{f.desc}</p>
+                <p className="mt-2 text-sm text-text-400 group-hover:text-neutral-400 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -219,17 +213,17 @@ const Home = () => {
         <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-brand-500/10 blur-[100px]" />
         <div className="content-container relative z-10 text-center">
           <h2 className="text-4xl md:text-6xl font-display font-black tracking-tight">
-            جاهز تطور مكتبك؟
+            {t.home.ctaTitle}
           </h2>
           <p className="mt-5 text-lg text-neutral-400 max-w-xl mx-auto">
-            تحدث مع فريقنا عن احتياجك — نرشح لك الماكينة المناسبة والسعر الأفضل.
+            {t.home.ctaDesc}
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all">
-              واتساب: +201101017272
+              {t.home.whatsapp}
             </a>
             <Link to="/$countryCode/contact" params={{ countryCode: cc }} className="inline-flex items-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors">
-              اتصل بنا
+              {t.home.contactUs}
             </Link>
           </div>
         </div>

@@ -5,9 +5,28 @@
 
 @layer base {
   :root {
-    @apply bg-white text-neutral-900 antialiased;
+    @apply bg-surface-0 text-text-100 antialiased;
     text-rendering: optimizeLegibility;
     letter-spacing: 0;
+  }
+
+  .dark {
+    --color-surface-0: #0a0a0b;
+    --color-surface-1: #131316;
+    --color-surface-2: #1c1c20;
+    --color-surface-3: #26262c;
+    --color-text-100: #fafafa;
+    --color-text-200: #e5e5e5;
+    --color-text-300: #d4d4d4;
+    --color-text-400: #a3a3a3;
+    --color-text-500: #737373;
+    --color-border-1: rgba(255,255,255,0.08);
+    --color-border-2: rgba(255,255,255,0.14);
+    --color-border-3: rgba(255,255,255,0.22);
+    --color-ink-0: #16161c;
+    --color-ink-1: #1d1d24;
+    --color-ink-2: #26262e;
+    --color-ink-3: #303038;
   }
 
   h1, h2, h3, h4, h5, h6 {

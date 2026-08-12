@@ -1,11 +1,15 @@
 import { useLoaderData, Link } from "@tanstack/react-router"
 import { useCategories } from "@/lib/hooks/use-categories"
 import { useProducts } from "@/lib/hooks/use-products"
+import { useTranslation } from "@/lib/i18n/context"
 import { useState, useMemo } from "react"
 
 const Store = () => {
   const { region } = useLoaderData({ from: "/$countryCode/store" })
   const countryCode = region?.countries?.[0]?.iso_2 || "eg"
+  const { t, lang } = useTranslation()
+  const locale = lang === "en" ? "en-EG" : "ar-EG"
+  const currency = lang === "en" ? "EGP" : "ج.م"
 
   const [sortBy, setSortBy] = useState("featured")
   const [search, setSearch] = useState("")
@@ -46,9 +50,9 @@ const Store = () => {
       {/* Header */}
       <section className="bg-ink-0 text-white py-14">
         <div className="content-container">
-          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-400 mb-3 block">الكتالوج</span>
-          <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">كل المنتجات</h1>
-          <p className="text-neutral-400 mt-2">{filtered.length} منتج متاح</p>
+          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-400 mb-3 block">{t.store.catalog}</span>
+          <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">{t.store.title}</h1>
+          <p className="text-neutral-400 mt-2">{filtered.length} {t.store.count}</p>
         </div>
       </section>
 
@@ -60,7 +64,7 @@ const Store = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ابحث عن منتج أو موديل..."
+              placeholder={t.store.search}
               className="w-full rounded-full border border-border-2 px-5 py-3 text-sm focus:outline-none focus:border-ink-0 focus:ring-1 focus:ring-ink-0/10"
             />
           </div>
@@ -69,10 +73,10 @@ const Store = () => {
             onChange={(e) => setSortBy(e.target.value)}
             className="rounded-full border border-border-2 px-5 py-3 text-sm focus:outline-none bg-white"
           >
-            <option value="featured">ترتيب افتراضي</option>
-            <option value="newest">الأحدث</option>
-            <option value="price-asc">السعر: من الأقل</option>
-            <option value="price-desc">السعر: من الأعلى</option>
+            <option value="featured">{t.store.sortDefault}</option>
+            <option value="newest">{t.store.sortNewest}</option>
+            <option value="price-asc">{t.store.sortPriceAsc}</option>
+            <option value="price-desc">{t.store.sortPriceDesc}</option>
           </select>
         </div>
 
@@ -82,7 +86,7 @@ const Store = () => {
             onClick={() => setActiveCat(null)}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${!activeCat ? "bg-ink-0 text-white" : "bg-surface-1 text-neutral-600 hover:bg-surface-2"}`}
           >
-            الكل
+            {t.store.all}
           </button>
           {categories?.map((cat) => (
             <button
@@ -99,7 +103,9 @@ const Store = () => {
         {filtered.length === 0 ? (
           <div className="text-center py-24">
             <div className="text-7xl mb-5">🔍</div>
-            <p className="text-neutral-500">لا توجد منتجات مطابقة لبحثك</p>
+            <p className="font-bold text-ink-0 text-lg">{t.store.noResults}</p>
+            <p className="text-neutral-500 mt-1">{t.store.empty}</p>
+            <p className="text-neutral-400 text-sm mt-2">{t.store.tryAnother}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -118,7 +124,7 @@ const Store = () => {
                   )}
                   {product.variants?.[0]?.calculated_price && (
                     <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                      {product.variants[0].calculated_price.calculated_amount.toLocaleString("ar-EG")} ج.م
+                      {product.variants[0].calculated_price.calculated_amount.toLocaleString(locale)} {currency}
                     </span>
                   )}
                 </div>

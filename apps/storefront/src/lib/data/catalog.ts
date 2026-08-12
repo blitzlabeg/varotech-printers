@@ -33,45 +33,49 @@ export const catalogProducts: CatalogProduct[] = [
 ]
 
 export const productCategories = [
-  "ماكينات تصوير مستندات ابيض واسود",
-  "ماكينات تصوير مستندات الوان",
-  "ماكينات طباعة ديجيتال الوان",
-  "ماكينات طباعة ديجيتال - ابيض و اسود",
-  "ماكينات لوحات هندسية ابيض واسود",
-  "ماكينات لوحات هندسية الوان",
-  "ماكينات طباعة تصويرية",
-  "ماكينات طباعة الاشعة الطبية",
-  "طابعات إنكجيت (بأحبار سائلة)",
-  "ماكينات ما بعد الطباعة",
-  "بلوتر اوت دور Outdoor Plotter",
-  "IT Solutions - Computer - Laptop",
-  "أجهزة كهربائية - تكييفات",
+  { ar: "ماكينات تصوير مستندات ابيض واسود", en: "B&W Document Copiers" },
+  { ar: "ماكينات تصوير مستندات الوان", en: "Color Document Copiers" },
+  { ar: "ماكينات طباعة ديجيتال الوان", en: "Color Digital Printers" },
+  { ar: "ماكينات طباعة ديجيتال - ابيض و اسود", en: "B&W Digital Printers" },
+  { ar: "ماكينات لوحات هندسية ابيض واسود", en: "B&W Engineering Plotters" },
+  { ar: "ماكينات لوحات هندسية الوان", en: "Color Engineering Plotters" },
+  { ar: "ماكينات طباعة تصويرية", en: "Reprographic Printers" },
+  { ar: "ماكينات طباعة الاشعة الطبية", en: "Medical X-Ray Printers" },
+  { ar: "طابعات إنكجيت (بأحبار سائلة)", en: "Inkjet Printers" },
+  { ar: "ماكينات ما بعد الطباعة", en: "Post-Print Finishing Machines" },
+  { ar: "بلوتر اوت دور Outdoor Plotter", en: "Outdoor Plotters" },
+  { ar: "IT Solutions - Computer - Laptop", en: "IT Solutions - Computer - Laptop" },
+  { ar: "أجهزة كهربائية - تكييفات", en: "Electrical Appliances - Air Conditioners" },
 ]
 
 export const sparePartsCategories = [
-  "قطع غيار ماكينات تصوير مستندات ابيض واسود",
-  "قطع غيار ماكينات تصوير مستندات الوان",
-  "قطع غيار ماكينات طباعة ديجيتال الوان",
-  "قطع غيار ماكينات طباعة ديجيتال ابيض واسود",
-  "قطع غيار ماكينات لوحات هندسية ابيض واسود",
-  "قطع غيار ماكينات لوحات هندسية الوان",
-  "قطع غيار ماكينات طباعة تصويرية",
+  { ar: "قطع غيار ماكينات تصوير مستندات ابيض واسود", en: "B&W Document Copier Spare Parts" },
+  { ar: "قطع غيار ماكينات تصوير مستندات الوان", en: "Color Document Copier Spare Parts" },
+  { ar: "قطع غيار ماكينات طباعة ديجيتال الوان", en: "Color Digital Printer Spare Parts" },
+  { ar: "قطع غيار ماكينات طباعة ديجيتال ابيض واسود", en: "B&W Digital Printer Spare Parts" },
+  { ar: "قطع غيار ماكينات لوحات هندسية ابيض واسود", en: "B&W Engineering Plotter Spare Parts" },
+  { ar: "قطع غيار ماكينات لوحات هندسية الوان", en: "Color Engineering Plotter Spare Parts" },
+  { ar: "قطع غيار ماكينات طباعة تصويرية", en: "Reprographic Printer Spare Parts" },
 ]
 
 export const inkCategories = [
-  "احبار ماكينات تصوير مستندات ابيض واسود",
-  "احبار ماكينات تصوير مستندات الوان",
-  "احبار ماكينات طباعة ديجيتال ابيض واسود",
-  "احبار ماكينات طباعة ديجيتال الوان",
-  "احبار ماكينات لوحات هندسية ابيض واسود",
-  "احبار ماكينات لوحات هندسية الوان",
-  "احبار ماكينات طباعة تصويرية",
+  { ar: "احبار ماكينات تصوير مستندات ابيض واسود", en: "B&W Document Copier Toner" },
+  { ar: "احبار ماكينات تصوير مستندات الوان", en: "Color Document Copier Toner" },
+  { ar: "احبار ماكينات طباعة ديجيتال ابيض واسود", en: "B&W Digital Printer Toner" },
+  { ar: "احبار ماكينات طباعة ديجيتال الوان", en: "Color Digital Printer Toner" },
+  { ar: "احبار ماكينات لوحات هندسية ابيض واسود", en: "B&W Engineering Plotter Ink" },
+  { ar: "احبار ماكينات لوحات هندسية الوان", en: "Color Engineering Plotter Ink" },
+  { ar: "احبار ماكينات طباعة تصويرية", en: "Reprographic Printer Ink" },
 ]
 
+export function localizeCategory(cat: { ar: string; en: string }, lang: string): string {
+  return lang === "en" ? cat.en : cat.ar
+}
+
 export const branches = [
-  { name: "مدينة نصر - القاهرة", address: "7 شارع حسن إبراهيم حسن، متفرع من ش حسنين هيكل، متفرع من ش عباس العقاد - مدينة نصر - القاهرة", phone: "+201101017272", landline: "0226721840" },
-  { name: "فرع الهرم - الجيزة", address: "190و مكرر البوابه الثالثة (الثانيه القديمه) بوابه خفرع - حدائق الأهرام - الجيزة", phone: "+201101017272", landline: "0233741377" },
-  { name: "سموحة - الأسكندرية", address: "60 شارع 3 متفرع من شارع أسماعيل سرى، عمارة الجهاز المركزى للمحاسبات - سموحة - الأسكندرية", phone: "+201101017272", landline: "034252158" },
+  { name: "مدينة نصر - القاهرة", address: "7 شارع حسن إبراهيم حسن، متفرع من ش حسنين هيكل، متفرع من ش عباس العقاد - مدينة نصر - القاهرة", phone: "+201158729085", landline: "0226721840" },
+  { name: "فرع الهرم - الجيزة", address: "190و مكرر البوابه الثالثة (الثانيه القديمه) بوابه خفرع - حدائق الأهرام - الجيزة", phone: "+201158729085", landline: "0233741377" },
+  { name: "سموحة - الأسكندرية", address: "60 شارع 3 متفرع من شارع أسماعيل سرى، عمارة الجهاز المركزى للمحاسبات - سموحة - الأسكندرية", phone: "+201158729085", landline: "034252158" },
 ]
 
 export const articles = [
@@ -91,7 +95,7 @@ export const afterSalesServices = [
   { icon: "📖", title: "سيرفيس مانوال", desc: "أدلة الخدمة والصيانة لجميع الماكينات" },
 ]
 
-export const WHATSAPP_NUMBER = "201101017272"
+export const WHATSAPP_NUMBER = "201158729085"
 
 export function formatPrice(price: number): string {
   return price.toLocaleString("ar-EG") + " ج.م"

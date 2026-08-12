@@ -19,7 +19,7 @@ const LanguageContext = createContext<LanguageContextType | null>(null)
 
 function getInitialLang(): Language {
   if (typeof window !== "undefined") {
-    const stored = localStorage.getItem("gemy-lang") as Language | null
+    const stored = localStorage.getItem("VARO-lang") as Language | null
     if (stored === "en" || stored === "ar") return stored
   }
   return "ar"
@@ -30,7 +30,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = useCallback((l: Language) => {
     setLang(l)
-    localStorage.setItem("gemy-lang", l)
+    localStorage.setItem("VARO-lang", l)
     document.documentElement.dir = l === "ar" ? "rtl" : "ltr"
     document.documentElement.lang = l
   }, [])
