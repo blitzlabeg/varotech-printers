@@ -1,171 +1,144 @@
-import { Link, useParams } from "@tanstack/react-router"
+import { useLoaderData, Link } from "@tanstack/react-router"
+import { useProducts } from "@/lib/hooks/use-products"
+import { useCategories } from "@/lib/hooks/use-categories"
 import { useTranslation } from "@/lib/i18n/context"
 import { ArrowRight } from "@medusajs/icons"
-import { catalogProducts, productCategories, sparePartsCategories, inkCategories, articles, news, formatPrice, WHATSAPP_NUMBER } from "@/lib/data/catalog"
-
-const categoryIcons = ["⚫", "🎨", "🖨️", "⚫", "📐", "🎨", "🖨️", "🏥", "🖱️", "✂️", "🖨️", "💻", "❄️"]
+import { WHATSAPP_NUMBER } from "@/lib/data/catalog"
 
 const Home = () => {
+  const { region } = useLoaderData({ from: "/$countryCode/" })
   const { t } = useTranslation()
-  const { countryCode = "eg" } = useParams({ from: "/$countryCode/" })
 
-  const featured = catalogProducts.slice(0, 12)
-  const latest = catalogProducts.slice(12)
+  const { data: categories } = useCategories({
+    fields: "id,name,handle",
+    queryParams: { parent_category_id: "null", limit: 13 },
+  })
+
+  const { data: productsData } = useProducts({
+    region_id: region?.id,
+    query_params: { limit: 12, fields: "id,title,handle,thumbnail,*variants,*variants.calculated_price" },
+  })
+
+  const products = productsData?.pages?.[0]?.products || []
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-white">
       {/* ===== HERO ===== */}
-      <section className="relative bg-gradient-to-l from-brand-800 via-brand-700 to-brand-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(59,130,246,0.2),transparent_60%)]" />
-        <div className="content-container relative z-10 py-20 md:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="relative bg-neutral-50 border-b border-neutral-100 overflow-hidden">
+        <div className="content-container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 md:py-28">
           <div>
-            <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6">
+            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full mb-8">
               بيع وصيانة ماكينات التصوير والطباعة
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold leading-[1.1]">
-              ماكينات تصوير وطباعة
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-neutral-900 leading-[1.05] tracking-tight">
+              ماكينات تصوير
               <br />
-              <span className="text-brand-300">بأفضل الأسعار</span>
+              <span className="text-emerald-600">وطباعة</span> بأفضل الأسعار
             </h1>
-            <p className="mt-6 text-lg text-brand-100 max-w-xl leading-relaxed">
-              متخصصون في بيع وصيانة ماكينات تصوير المستندات والطابعات الديجيتال وماكينات اللوحات الهندسية بأحدث التقنيات.
+            <p className="mt-6 text-lg text-neutral-500 max-w-xl leading-relaxed">
+              متخصصون في بيع وصيانة ماكينات تصوير المستندات والطابعات الديجيتال ولوحات الهندسية بأحدث التقنيات العالمية.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <a href="#products" className="inline-flex items-center justify-center gap-2 bg-white text-brand-700 px-8 py-4 rounded-lg font-semibold hover:bg-brand-50 transition-colors">
+            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+              <Link
+                to="/$countryCode/store"
+                params={{ countryCode: region?.countries?.[0]?.iso_2 || "eg" }}
+                className="inline-flex items-center justify-center gap-2 bg-neutral-900 text-white px-8 py-4 rounded-xl font-medium hover:bg-neutral-800 transition-colors"
+              >
                 تصفح المنتجات <ArrowRight className="w-5 h-5 rtl:rotate-180" />
-              </a>
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition-colors">
+              </Link>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-neutral-200 text-neutral-700 px-8 py-4 rounded-xl font-medium hover:border-neutral-300 hover:bg-neutral-50 transition-colors"
+              >
                 طلب سعر عبر واتساب
               </a>
             </div>
-            <div className="mt-10 grid grid-cols-3 gap-4 max-w-md">
-              {[["+500", "ماكينة"], ["+1000", "عميل"], ["24/7", "دعم فني"]].map(([v, l]) => (
-                <div key={l} className="text-center bg-white/5 border border-white/10 rounded-xl py-3">
-                  <div className="text-xl font-bold">{v}</div>
-                  <div className="text-xs text-brand-200 mt-1">{l}</div>
-                </div>
-              ))}
-            </div>
           </div>
           <div className="hidden lg:flex justify-center">
-            <div className="relative w-[400px] h-[400px]">
-              <div className="absolute inset-0 rounded-full bg-white/5 border border-white/10 animate-pulse" />
-              <div className="absolute inset-8 rounded-full bg-white/5 border border-white/10" />
-              <div className="absolute inset-0 flex items-center justify-center text-8xl">🖨️</div>
+            <div className="relative w-[420px] h-[420px] rounded-full bg-gradient-to-br from-neutral-100 to-neutral-50 flex items-center justify-center">
+              <div className="absolute inset-8 rounded-full border border-neutral-200" />
+              <div className="absolute inset-16 rounded-full border border-neutral-200" />
+              <span className="text-9xl">🖨️</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== FEATURED PRODUCTS ===== */}
-      <section id="products" className="py-16 bg-white">
-        <div className="content-container">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900">المنتجات المميزة</h2>
-            <Link to="/$countryCode/store" params={{ countryCode }} className="text-sm text-brand-600 hover:text-brand-700 font-medium flex items-center gap-1">
-              عرض الكل <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {featured.map((p) => (
-              <ProductCard key={p.id} p={p} countryCode={countryCode} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== LATEST PRODUCTS ===== */}
-      <section className="py-16 bg-neutral-50">
-        <div className="content-container">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900">أحدث المنتجات</h2>
-            <Link to="/$countryCode/store" params={{ countryCode }} className="text-sm text-brand-600 hover:text-brand-700 font-medium flex items-center gap-1">
-              عرض الكل <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {latest.map((p) => (
-              <ProductCard key={p.id} p={p} countryCode={countryCode} />
-            ))}
           </div>
         </div>
       </section>
 
       {/* ===== CATEGORIES ===== */}
-      <section className="py-16 bg-white">
-        <div className="content-container">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-8 text-center">الأقسام</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {productCategories.map((cat, i) => (
-              <Link key={cat} to="/$countryCode/store" params={{ countryCode }} className="group flex items-center gap-3 p-4 rounded-xl border border-neutral-200 hover:border-brand-300 hover:shadow-lg transition-all">
-                <span className="text-2xl">{categoryIcons[i % categoryIcons.length]}</span>
-                <span className="text-sm font-medium text-neutral-800 group-hover:text-brand-700">{cat}</span>
+      {categories && categories.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="content-container">
+            <div className="flex items-center justify-between mb-10">
+              <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">الأقسام</h2>
+              <Link to="/$countryCode/store" params={{ countryCode: region?.countries?.[0]?.iso_2 || "eg" }} className="text-sm font-medium text-neutral-500 hover:text-neutral-900 flex items-center gap-1 transition-colors">
+                عرض الكل <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== SPARE PARTS + INKS ===== */}
-      <section className="py-16 bg-neutral-50">
-        <div className="content-container grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div>
-            <h3 className="text-xl font-display font-bold text-neutral-900 mb-4">قطع غيار</h3>
-            <div className="space-y-2">
-              {sparePartsCategories.map((c) => (
-                <Link key={c} to="/$countryCode/store" params={{ countryCode }} className="flex items-center justify-between p-3 rounded-lg bg-white border border-neutral-100 hover:border-brand-200 hover:text-brand-700 transition-all">
-                  <span className="text-sm text-neutral-700">{c}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180 text-neutral-400" />
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to="/$countryCode/categories/$handle"
+                  params={{ countryCode: region?.countries?.[0]?.iso_2 || "eg", handle: cat.handle }}
+                  className="group p-6 rounded-2xl border border-neutral-100 hover:border-neutral-300 hover:shadow-sm transition-all duration-300 text-center"
+                >
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-neutral-50 flex items-center justify-center text-2xl mb-4 group-hover:bg-emerald-50 transition-colors">
+                    🖨️
+                  </div>
+                  <span className="text-sm font-medium text-neutral-800 group-hover:text-emerald-700 transition-colors leading-snug">{cat.name}</span>
                 </Link>
               ))}
             </div>
           </div>
-          <div>
-            <h3 className="text-xl font-display font-bold text-neutral-900 mb-4">أحبار</h3>
-            <div className="space-y-2">
-              {inkCategories.map((c) => (
-                <Link key={c} to="/$countryCode/store" params={{ countryCode }} className="flex items-center justify-between p-3 rounded-lg bg-white border border-neutral-100 hover:border-brand-200 hover:text-brand-700 transition-all">
-                  <span className="text-sm text-neutral-700">{c}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180 text-neutral-400" />
+        </section>
+      )}
+
+      {/* ===== PRODUCTS ===== */}
+      {products.length > 0 && (
+        <section className="py-20 bg-neutral-50 border-t border-neutral-100">
+          <div className="content-container">
+            <div className="flex items-center justify-between mb-10">
+              <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">أحدث المنتجات</h2>
+              <Link to="/$countryCode/store" params={{ countryCode: region?.countries?.[0]?.iso_2 || "eg" }} className="text-sm font-medium text-neutral-500 hover:text-neutral-900 flex items-center gap-1 transition-colors">
+                عرض الكل <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+              {products.map((product: any) => (
+                <Link
+                  key={product.id}
+                  to="/$countryCode/products/$handle"
+                  params={{ countryCode: region?.countries?.[0]?.iso_2 || "eg", handle: product.handle }}
+                  className="group bg-white rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-lg hover:shadow-neutral-200/50 hover:border-neutral-200 transition-all duration-300"
+                >
+                  <div className="aspect-square bg-neutral-100 overflow-hidden flex items-center justify-center">
+                    {product.thumbnail ? (
+                      <img src={product.thumbnail} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    ) : (
+                      <span className="text-6xl group-hover:scale-110 transition-transform duration-500">🖨️</span>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-semibold text-neutral-900 text-sm leading-snug group-hover:text-emerald-700 transition-colors">{product.title}</h3>
+                    {product.variants?.[0]?.calculated_price && (
+                      <p className="mt-2 text-neutral-900 font-bold">
+                        {product.variants[0].calculated_price.calculated_amount.toLocaleString("ar-EG")} ج.م
+                      </p>
+                    )}
+                  </div>
                 </Link>
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ===== ARTICLES + NEWS ===== */}
-      <section className="py-16 bg-white">
-        <div className="content-container grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div>
-            <h3 className="text-xl font-display font-bold text-neutral-900 mb-4">مقالات و عروض</h3>
-            <div className="space-y-3">
-              {articles.map((a) => (
-                <div key={a.title} className="p-4 rounded-lg border border-neutral-100 bg-neutral-50 hover:border-brand-200 transition-all cursor-pointer">
-                  <div className="text-xs text-brand-600 font-medium mb-1">{a.date}</div>
-                  <p className="text-sm font-medium text-neutral-800">{a.title}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="text-xl font-display font-bold text-neutral-900 mb-4">أخبارنا</h3>
-            <div className="space-y-3">
-              {news.map((n) => (
-                <div key={n.title} className="p-4 rounded-lg border border-neutral-100 bg-neutral-50 hover:border-brand-200 transition-all cursor-pointer">
-                  <div className="text-xs text-brand-600 font-medium mb-1">{n.date}</div>
-                  <p className="text-sm font-medium text-neutral-800">{n.title}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ===== WHY US ===== */}
-      <section className="py-16 bg-neutral-50">
+      <section className="py-20 bg-white">
         <div className="content-container">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-8 text-center">لماذا تختارنا؟</h2>
+          <h2 className="text-3xl font-bold text-neutral-900 tracking-tight mb-10 text-center">لماذا تختارنا؟</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
               { icon: "🏆", title: "خبرة واسعة", desc: "سنوات من الخبرة في مجال ماكينات التصوير والطباعة" },
@@ -173,10 +146,10 @@ const Home = () => {
               { icon: "🔧", title: "دعم فني متكامل", desc: "خدمة ما بعد البيع وصيانة دورية" },
               { icon: "✅", title: "ضمان حقيقي", desc: "ضمان على جميع الماكينات" },
             ].map((f) => (
-              <div key={f.title} className="text-center p-6 rounded-xl bg-white border border-neutral-100 hover:shadow-lg transition-all">
-                <div className="text-4xl mb-3">{f.icon}</div>
+              <div key={f.title} className="text-center p-8 rounded-2xl border border-neutral-100 hover:border-neutral-200 hover:shadow-sm transition-all">
+                <div className="text-4xl mb-4">{f.icon}</div>
                 <h3 className="font-semibold text-neutral-900 mb-2">{f.title}</h3>
-                <p className="text-sm text-neutral-500">{f.desc}</p>
+                <p className="text-sm text-neutral-500 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -184,43 +157,17 @@ const Home = () => {
       </section>
 
       {/* ===== CTA ===== */}
-      <section className="py-16 bg-brand-700 text-white">
-        <div className="content-container flex flex-col md:flex-row items-center justify-between gap-6">
+      <section className="py-20 bg-neutral-900">
+        <div className="content-container flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <h2 className="text-2xl md:text-3xl font-display font-bold">اتصل بنا الآن</h2>
-            <p className="text-brand-100 mt-2">+201101017272</p>
+            <h2 className="text-3xl font-bold text-white tracking-tight">اتصل بنا الآن</h2>
+            <p className="text-neutral-400 mt-2">+201101017272</p>
           </div>
-          <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-lg font-semibold hover:bg-[#1ebe5b] transition-colors">
+          <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white text-neutral-900 px-8 py-4 rounded-xl font-medium hover:bg-neutral-100 transition-colors">
             تواصل عبر واتساب
           </a>
         </div>
       </section>
-    </div>
-  )
-}
-
-function ProductCard({ p, countryCode }: { p: any; countryCode: string }) {
-  return (
-    <div className="group bg-white rounded-xl border border-neutral-200 overflow-hidden hover:border-brand-300 hover:shadow-xl transition-all duration-300 flex flex-col">
-      <div className="aspect-square bg-neutral-100 overflow-hidden flex items-center justify-center">
-        <span className="text-6xl group-hover:scale-110 transition-transform duration-500">🖨️</span>
-      </div>
-      <div className="p-4 flex-1 flex flex-col">
-        <h3 className="font-semibold text-neutral-900 text-sm leading-snug group-hover:text-brand-700 transition-colors">{p.name}</h3>
-        <p className="text-xs text-neutral-500 mt-1">{p.model}</p>
-        <div className="mt-auto pt-3">
-          {p.oldPrice && <span className="text-xs text-neutral-400 line-through ml-1">{formatPrice(p.oldPrice)}</span>}
-          <p className="text-brand-600 font-bold text-lg">{formatPrice(p.price)}</p>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("أريد الاستفسار عن " + p.name)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 w-full inline-flex items-center justify-center gap-2 bg-brand-700 text-white px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-600 transition-colors"
-          >
-            طلب سعر
-          </a>
-        </div>
-      </div>
     </div>
   )
 }
