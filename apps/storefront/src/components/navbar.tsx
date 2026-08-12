@@ -2,12 +2,12 @@ import { AccountDropdown } from "@/components/account-dropdown"
 import { CartDropdown } from "@/components/cart"
 import { PredictiveSearch } from "@/components/search/predictive-search"
 import { Drawer, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
-import { useCategories } from "@/lib/hooks/use-categories"
 import { getCountryCodeFromPath } from "@/lib/utils/region"
 import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Link, useLocation } from "@tanstack/react-router"
 import { EllipsisHorizontal, ChevronDown } from "@medusajs/icons"
 import { useTranslation } from "@/lib/i18n/context"
+import { productCategories, sparePartsCategories, inkCategories, afterSalesServices } from "@/lib/data/catalog"
 import { useState, useEffect } from "react"
 
 export const Navbar = () => {
@@ -17,11 +17,6 @@ export const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
   const { t, lang, toggleLanguage } = useTranslation()
-
-  const { data: categories } = useCategories({
-    fields: "id,name,handle,parent_category_id",
-    queryParams: { parent_category_id: "null", limit: 20 },
-  })
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,11 +45,11 @@ export const Navbar = () => {
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <button onClick={toggleLanguage} className="text-xs font-medium hover:text-brand-200 transition-colors flex items-center gap-1">
+              <button onClick={toggleLanguage} className="text-xs font-medium hover:text-brand-200 transition-colors">
                 {lang === "ar" ? "English" : "العربية"}
               </button>
               <Link to="/$countryCode/account" params={{ countryCode: countryCode || "us" }} className="text-xs hover:text-brand-200 transition-colors">
-                {t.nav.login}
+                تسجيل الدخول
               </Link>
             </div>
           </div>
@@ -62,7 +57,7 @@ export const Navbar = () => {
 
         {/* Main header */}
         <header className="border-b border-neutral-100">
-          <nav className="content-container flex items-center justify-between h-[70px] gap-6">
+          <nav className="content-container flex items-center justify-between h-[70px] gap-4">
             {/* Logo */}
             <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="text-2xl font-display font-extrabold text-brand-700 tracking-tight shrink-0">
               GEMY<span className="text-accent-500">TECH</span>
@@ -73,63 +68,39 @@ export const Navbar = () => {
               <NavigationMenu.List className="flex items-center gap-1">
                 <NavigationMenu.Item>
                   <NavigationMenu.Link asChild>
-                    <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
-                      {t.nav.home}
+                    <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      الرئيسية
                     </Link>
                   </NavigationMenu.Link>
                 </NavigationMenu.Item>
 
+                {/* About dropdown */}
+                <NavDropdown label="من نحن" items={["من نحن", "مقالات و عروض", "أخبارنا", "أسئلة و أجوبة", "عملاؤنا"]} baseHref={baseHref} />
+
                 {/* Products dropdown */}
-                <NavigationMenu.Item className="relative">
-                  <NavigationMenu.Trigger className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors flex items-center gap-1">
-                    {t.nav.products} <ChevronDown className="w-3.5 h-3.5" />
-                  </NavigationMenu.Trigger>
-                  <NavigationMenu.Content className="absolute left-0 top-full mt-1 bg-white border border-neutral-200 shadow-xl rounded-xl min-w-[260px] z-50 p-2">
-                    <NavigationMenu.Link asChild>
-                      <Link to="/$countryCode/store" params={{ countryCode: countryCode || "us" }} className="block px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 rounded-lg">
-                        {t.common.viewAll}
-                      </Link>
-                    </NavigationMenu.Link>
-                    <div className="max-h-[400px] overflow-y-auto">
-                      {categories?.map((cat) => (
-                        <NavigationMenu.Link key={cat.id} asChild>
-                          <Link to="/$countryCode/categories/$handle" params={{ countryCode: countryCode || "us", handle: cat.handle }} className="block px-4 py-2.5 text-sm text-neutral-700 hover:bg-brand-50 hover:text-brand-700 rounded-lg transition-colors">
-                            {cat.name}
-                          </Link>
-                        </NavigationMenu.Link>
-                      ))}
-                    </div>
-                  </NavigationMenu.Content>
-                </NavigationMenu.Item>
+                <NavDropdown label="المنتجات" items={productCategories} baseHref={baseHref} toStore />
+
+                {/* Spare parts */}
+                <NavDropdown label="قطع غيار" items={sparePartsCategories} baseHref={baseHref} toStore />
+
+                {/* Inks */}
+                <NavDropdown label="أحبار" items={inkCategories} baseHref={baseHref} toStore />
+
+                {/* Services */}
+                <NavDropdown label="خدمات ما بعد البيع" items={afterSalesServices.map(s => s.title)} baseHref={baseHref} toServices />
 
                 <NavigationMenu.Item>
                   <NavigationMenu.Link asChild>
-                    <a href={`${baseHref}/services`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
-                      {t.nav.services}
+                    <a href={`${baseHref}/gallery`} className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      المعرض
                     </a>
                   </NavigationMenu.Link>
                 </NavigationMenu.Item>
 
                 <NavigationMenu.Item>
                   <NavigationMenu.Link asChild>
-                    <a href={`${baseHref}/gallery`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
-                      {t.nav.gallery}
-                    </a>
-                  </NavigationMenu.Link>
-                </NavigationMenu.Item>
-
-                <NavigationMenu.Item>
-                  <NavigationMenu.Link asChild>
-                    <a href={`${baseHref}/about`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
-                      {t.nav.about}
-                    </a>
-                  </NavigationMenu.Link>
-                </NavigationMenu.Item>
-
-                <NavigationMenu.Item>
-                  <NavigationMenu.Link asChild>
-                    <a href={`${baseHref}/contact`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
-                      {t.nav.contact}
+                    <a href={`${baseHref}/contact`} className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      اتصل بنا
                     </a>
                   </NavigationMenu.Link>
                 </NavigationMenu.Item>
@@ -137,7 +108,7 @@ export const Navbar = () => {
             </NavigationMenu.Root>
 
             {/* Right icons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <PredictiveSearch />
               <AccountDropdown />
               <CartDropdown />
@@ -151,27 +122,22 @@ export const Navbar = () => {
                   </DrawerHeader>
                   <div className="flex flex-col py-2">
                     <DrawerClose asChild>
-                      <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.home}</Link>
+                      <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">الرئيسية</Link>
                     </DrawerClose>
                     <DrawerClose asChild>
-                      <Link to="/$countryCode/store" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.products}</Link>
-                    </DrawerClose>
-                    {categories?.map((cat) => (
-                      <DrawerClose key={cat.id} asChild>
-                        <Link to="/$countryCode/categories/$handle" params={{ countryCode: countryCode || "us", handle: cat.handle }} className="px-10 py-2.5 text-sm text-neutral-600 hover:bg-brand-50">{cat.name}</Link>
-                      </DrawerClose>
-                    ))}
-                    <DrawerClose asChild>
-                      <a href={`${baseHref}/services`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.services}</a>
+                      <a href={`${baseHref}/about`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">من نحن</a>
                     </DrawerClose>
                     <DrawerClose asChild>
-                      <a href={`${baseHref}/gallery`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.gallery}</a>
+                      <Link to="/$countryCode/store" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">المنتجات</Link>
                     </DrawerClose>
                     <DrawerClose asChild>
-                      <a href={`${baseHref}/about`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.about}</a>
+                      <a href={`${baseHref}/services`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">خدمات ما بعد البيع</a>
                     </DrawerClose>
                     <DrawerClose asChild>
-                      <a href={`${baseHref}/contact`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.contact}</a>
+                      <a href={`${baseHref}/gallery`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">المعرض</a>
+                    </DrawerClose>
+                    <DrawerClose asChild>
+                      <a href={`${baseHref}/contact`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">اتصل بنا</a>
                     </DrawerClose>
                     <div className="px-6 py-3 border-t border-neutral-100 mt-2 flex items-center gap-4">
                       <button onClick={toggleLanguage} className="text-sm text-brand-600 font-medium">{lang === "ar" ? "English" : "العربية"}</button>
@@ -184,5 +150,26 @@ export const Navbar = () => {
         </header>
       </div>
     </>
+  )
+}
+
+function NavDropdown({ label, items, baseHref, toStore, toServices }: { label: string; items: string[]; baseHref: string; toStore?: boolean; toServices?: boolean }) {
+  return (
+    <NavigationMenu.Item className="relative">
+      <NavigationMenu.Trigger className="px-3 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors flex items-center gap-1">
+        {label} <ChevronDown className="w-3.5 h-3.5" />
+      </NavigationMenu.Trigger>
+      <NavigationMenu.Content className="absolute left-0 top-full mt-1 bg-white border border-neutral-200 shadow-xl rounded-xl min-w-[240px] z-50 p-2">
+        <div className="max-h-[400px] overflow-y-auto">
+          {items.map((item) => (
+            <NavigationMenu.Link key={item} asChild>
+              <a href={toServices ? `${baseHref}/services` : toStore ? `${baseHref}/store` : `${baseHref}/about`} className="block px-4 py-2.5 text-sm text-neutral-700 hover:bg-brand-50 hover:text-brand-700 rounded-lg transition-colors">
+                {item}
+              </a>
+            </NavigationMenu.Link>
+          ))}
+        </div>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
   )
 }

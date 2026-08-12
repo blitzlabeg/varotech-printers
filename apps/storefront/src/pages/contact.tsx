@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useTranslation } from "@/lib/i18n/context"
+import { branches } from "@/lib/data/catalog"
 
 const Contact = () => {
   const { t } = useTranslation()
@@ -12,9 +13,7 @@ const Contact = () => {
           <div className="text-6xl mb-6">✅</div>
           <h2 className="text-2xl font-display font-bold text-neutral-900 mb-3">تم إرسال رسالتك بنجاح</h2>
           <p className="text-neutral-600 mb-6">سنتواصل معك في أقرب وقت ممكن</p>
-          <button onClick={() => setSubmitted(false)} className="text-brand-600 font-medium hover:text-brand-700">
-            إرسال رسالة أخرى
-          </button>
+          <button onClick={() => setSubmitted(false)} className="text-brand-600 font-medium hover:text-brand-700">إرسال رسالة أخرى</button>
         </div>
       </div>
     )
@@ -23,19 +22,36 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-32 bg-neutral-50">
       <div className="content-container py-12">
-        {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-display font-bold text-neutral-900">اتصل بنا</h1>
           <p className="text-neutral-600 mt-3">نحن هنا لخدمتك - تواصل معنا في أي وقت</p>
         </div>
 
+        {/* Branches */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {branches.map((b) => (
+            <div key={b.name} className="bg-white rounded-xl p-6 border border-neutral-100">
+              <div className="text-xl mb-2">📍</div>
+              <h3 className="font-bold text-neutral-900 mb-2">{b.name}</h3>
+              <p className="text-sm text-neutral-500 leading-relaxed mb-3">{b.address}</p>
+              <div className="space-y-1 text-sm">
+                <p className="text-neutral-700"><span className="text-neutral-400">المبيعات:</span> {b.phone}</p>
+                <p className="text-neutral-700"><span className="text-neutral-400">الأرضى:</span> {b.landline}</p>
+              </div>
+              <div className="mt-3 flex gap-2">
+                <a href={`tel:${b.phone.replace("+", "")}`} className="flex-1 text-center bg-brand-700 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-brand-600 transition-colors">اتصال</a>
+                <a href={`https://wa.me/2${b.phone.replace("+", "")}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-center bg-[#25D366] text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-[#1ebe5b] transition-colors">واتساب</a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Form */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Contact info */}
           <div className="space-y-4">
             {[
               { icon: "📞", title: "اتصل بنا", value: "+201101017272" },
               { icon: "📧", title: "البريد الإلكتروني", value: "info@gemytech.com" },
-              { icon: "📍", title: "العنوان", value: "جمهورية مصر العربية" },
               { icon: "🕐", title: "ساعات العمل", value: "السبت - الخميس: 9 ص - 6 م" },
             ].map((c) => (
               <div key={c.title} className="bg-white rounded-xl p-6 border border-neutral-100 flex items-center gap-4">
@@ -48,7 +64,6 @@ const Contact = () => {
             ))}
           </div>
 
-          {/* Form */}
           <div className="lg:col-span-2 bg-white rounded-xl p-8 border border-neutral-100">
             <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true) }} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

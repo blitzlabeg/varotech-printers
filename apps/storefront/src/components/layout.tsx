@@ -1,6 +1,7 @@
 import ErrorBoundary from "@/components/error-boundary"
 import Footer from "@/components/footer"
 import { Navbar } from "@/components/navbar"
+import WhatsAppButton from "@/components/whatsapp-button"
 import { CartProvider } from "@/lib/context/cart"
 import { ToastProvider } from "@/lib/context/toast-context"
 import { LanguageProvider } from "@/lib/i18n/context"
@@ -21,6 +22,7 @@ const Layout = () => {
             </main>
 
             <Footer />
+            <WhatsAppButton />
           </div>
         </CartProvider>
       </ToastProvider>
