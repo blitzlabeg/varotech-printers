@@ -1,20 +1,13 @@
 import { AccountDropdown } from "@/components/account-dropdown"
 import { CartDropdown } from "@/components/cart"
 import { PredictiveSearch } from "@/components/search/predictive-search"
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer"
+import { Drawer, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
 import { useCategories } from "@/lib/hooks/use-categories"
-import { useCollections } from "@/lib/hooks/use-collections"
 import { getCountryCodeFromPath } from "@/lib/utils/region"
 import * as NavigationMenu from "@radix-ui/react-navigation-menu"
 import { Link, useLocation } from "@tanstack/react-router"
-import { EllipsisHorizontal } from "@medusajs/icons"
+import { EllipsisHorizontal, ChevronDown } from "@medusajs/icons"
+import { useTranslation } from "@/lib/i18n/context"
 import { useState, useEffect } from "react"
 
 export const Navbar = () => {
@@ -23,329 +16,166 @@ export const Navbar = () => {
   const baseHref = countryCode ? `/${countryCode}` : ""
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
+  const { t, lang, toggleLanguage } = useTranslation()
 
-  const { data: topLevelCategories } = useCategories({
-    fields: "id,name,handle,parent_category_id,category_children.*",
-    queryParams: { parent_category_id: "null" },
+  const { data: categories } = useCategories({
+    fields: "id,name,handle,parent_category_id",
+    queryParams: { parent_category_id: "null", limit: 20 },
   })
-
-  const { data: collections } = useCollections({
-    fields: "id,title,handle",
-  })
-
-  const topsCategory = topLevelCategories?.find((cat) => cat.handle === "tops")
-  const bottomsCategory = topLevelCategories?.find((cat) => cat.handle === "bottoms")
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      
-      if (currentScrollY > lastScrollY && currentScrollY > 50) {
-        // Scrolling down
-        setIsVisible(false)
-      } else {
-        // Scrolling up
-        setIsVisible(true)
-      }
-      
+      setIsVisible(currentScrollY <= lastScrollY || currentScrollY < 50)
       setLastScrollY(currentScrollY)
     }
-
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [lastScrollY])
 
   return (
     <>
-      <div 
-        className={`fixed top-0 inset-x-0 z-50 bg-neutral-50 isolate transition-transform duration-300 ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        }`}
-      >
-        {/* Announcement Bar */}
-        <div className="bg-neutral-50 border-b border-neutral-200 py-2 text-center text-sm text-neutral-700">
-          <p>Free shipping available on all orders</p>
-        </div>
-        <header className="relative h-20 mx-auto border-b border-neutral-200">
-          <nav className="content-container flex items-center justify-between w-full h-full">
-            {/* Left: Logo + Navigation */}
-            <div className="flex items-center gap-x-12 h-full">
-              {/* Logo */}
-              <Link
-                to="/$countryCode"
-                params={{ countryCode: countryCode || "us" }}
-                className="text-xl font-display font-semibold hover:text-neutral-600 uppercase tracking-tight transition-colors"
-              >
-                Essentials
+      <div className={`fixed top-0 inset-x-0 z-50 bg-white shadow-sm transition-transform duration-300 ${isVisible ? "translate-y-0" : "-translate-y-full"}`}>
+        {/* Top bar */}
+        <div className="bg-brand-800 text-white text-sm">
+          <div className="content-container flex items-center justify-between py-2">
+            <div className="flex items-center gap-4 text-xs">
+              <span className="flex items-center gap-1.5">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                +201101017272
+              </span>
+              <span className="hidden sm:flex items-center gap-1.5">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                info@gemytech.com
+              </span>
+            </div>
+            <div className="flex items-center gap-4">
+              <button onClick={toggleLanguage} className="text-xs font-medium hover:text-brand-200 transition-colors flex items-center gap-1">
+                {lang === "ar" ? "English" : "العربية"}
+              </button>
+              <Link to="/$countryCode/account" params={{ countryCode: countryCode || "us" }} className="text-xs hover:text-brand-200 transition-colors">
+                {t.nav.login}
               </Link>
+            </div>
+          </div>
+        </div>
 
-              {/* Desktop Navigation Links */}
-              <NavigationMenu.Root className="hidden lg:flex items-center h-full relative">
-                <NavigationMenu.List className="flex items-center gap-x-8 h-full">
-                  {/* Tops dropdown */}
-                  {topsCategory && (
-                    <NavigationMenu.Item className="relative">
-                      <NavigationMenu.Trigger className="text-neutral-700 hover:text-neutral-900 flex items-center gap-1 select-none transition-colors text-sm py-2 px-1 group">
-                        Tops
-                        <svg
-                          className="w-3 h-3 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </NavigationMenu.Trigger>
-                      <NavigationMenu.Content className="absolute left-0 top-full mt-2 bg-white border border-neutral-200 shadow-lg rounded-md min-w-[200px] z-50 data-[motion=from-start]:animate-enterFromLeft data-[motion=from-end]:animate-enterFromRight data-[motion=to-start]:animate-exitToLeft data-[motion=to-end]:animate-exitToRight">
-                        <div className="flex flex-col py-2">
-                          <NavigationMenu.Link asChild>
-                            <Link
-                              to="/$countryCode/categories/$handle"
-                              params={{ countryCode: countryCode || "us", handle: topsCategory.handle }}
-                              className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm font-semibold transition-colors"
-                            >
-                              All Tops
-                            </Link>
-                          </NavigationMenu.Link>
-                          {topsCategory.category_children?.map((subcategory) => (
-                            <NavigationMenu.Link key={subcategory.id} asChild>
-                              <Link
-                                to="/$countryCode/categories/$handle"
-                                params={{ countryCode: countryCode || "us", handle: subcategory.handle }}
-                                className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm transition-colors"
-                              >
-                                {subcategory.name}
-                              </Link>
-                            </NavigationMenu.Link>
-                          ))}
-                        </div>
-                      </NavigationMenu.Content>
-                    </NavigationMenu.Item>
-                  )}
+        {/* Main header */}
+        <header className="border-b border-neutral-100">
+          <nav className="content-container flex items-center justify-between h-[70px] gap-6">
+            {/* Logo */}
+            <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="text-2xl font-display font-extrabold text-brand-700 tracking-tight shrink-0">
+              GEMY<span className="text-accent-500">TECH</span>
+            </Link>
 
-                  {/* Bottoms dropdown */}
-                  {bottomsCategory && (
-                    <NavigationMenu.Item className="relative">
-                      <NavigationMenu.Trigger className="text-neutral-700 hover:text-neutral-900 flex items-center gap-1 select-none transition-colors text-sm py-2 px-1 group">
-                        Bottoms
-                        <svg
-                          className="w-3 h-3 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </NavigationMenu.Trigger>
-                      <NavigationMenu.Content className="absolute left-0 top-full mt-2 bg-white border border-neutral-200 shadow-lg rounded-md min-w-[200px] z-50 data-[motion=from-start]:animate-enterFromLeft data-[motion=from-end]:animate-enterFromRight data-[motion=to-start]:animate-exitToLeft data-[motion=to-end]:animate-exitToRight">
-                        <div className="flex flex-col py-2">
-                          <NavigationMenu.Link asChild>
-                            <Link
-                              to="/$countryCode/categories/$handle"
-                              params={{ countryCode: countryCode || "us", handle: bottomsCategory.handle }}
-                              className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm font-semibold transition-colors"
-                            >
-                              All Bottoms
-                            </Link>
-                          </NavigationMenu.Link>
-                          {bottomsCategory.category_children?.map((subcategory) => (
-                            <NavigationMenu.Link key={subcategory.id} asChild>
-                              <Link
-                                to="/$countryCode/categories/$handle"
-                                params={{ countryCode: countryCode || "us", handle: subcategory.handle }}
-                                className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm transition-colors"
-                              >
-                                {subcategory.name}
-                              </Link>
-                            </NavigationMenu.Link>
-                          ))}
-                        </div>
-                      </NavigationMenu.Content>
-                    </NavigationMenu.Item>
-                  )}
+            {/* Desktop nav */}
+            <NavigationMenu.Root className="hidden lg:flex flex-1 justify-center">
+              <NavigationMenu.List className="flex items-center gap-1">
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link asChild>
+                    <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      {t.nav.home}
+                    </Link>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
 
-                  {/* Collections dropdown */}
-                  <NavigationMenu.Item className="relative">
-                    <NavigationMenu.Trigger className="text-neutral-700 hover:text-neutral-900 flex items-center gap-1 select-none transition-colors text-sm py-2 px-1 group">
-                      Collections
-                      <svg
-                        className="w-3 h-3 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </NavigationMenu.Trigger>
-                    <NavigationMenu.Content className="absolute left-0 top-full mt-2 bg-white border border-neutral-200 shadow-lg rounded-md min-w-[200px] z-50 data-[motion=from-start]:animate-enterFromLeft data-[motion=from-end]:animate-enterFromRight data-[motion=to-start]:animate-exitToLeft data-[motion=to-end]:animate-exitToRight">
-                      <div className="flex flex-col py-2">
-                        <NavigationMenu.Link asChild>
-                          <Link
-                            to="/$countryCode/store"
-                            params={{ countryCode: countryCode || "us" }}
-                            className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm font-semibold transition-colors"
-                          >
-                            Shop All
+                {/* Products dropdown */}
+                <NavigationMenu.Item className="relative">
+                  <NavigationMenu.Trigger className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors flex items-center gap-1">
+                    {t.nav.products} <ChevronDown className="w-3.5 h-3.5" />
+                  </NavigationMenu.Trigger>
+                  <NavigationMenu.Content className="absolute left-0 top-full mt-1 bg-white border border-neutral-200 shadow-xl rounded-xl min-w-[260px] z-50 p-2">
+                    <NavigationMenu.Link asChild>
+                      <Link to="/$countryCode/store" params={{ countryCode: countryCode || "us" }} className="block px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 rounded-lg">
+                        {t.common.viewAll}
+                      </Link>
+                    </NavigationMenu.Link>
+                    <div className="max-h-[400px] overflow-y-auto">
+                      {categories?.map((cat) => (
+                        <NavigationMenu.Link key={cat.id} asChild>
+                          <Link to="/$countryCode/categories/$handle" params={{ countryCode: countryCode || "us", handle: cat.handle }} className="block px-4 py-2.5 text-sm text-neutral-700 hover:bg-brand-50 hover:text-brand-700 rounded-lg transition-colors">
+                            {cat.name}
                           </Link>
                         </NavigationMenu.Link>
-                        {collections?.map((collection) => (
-                          <NavigationMenu.Link key={collection.id} asChild>
-                            <Link
-                              to="/$countryCode/collections/$handle"
-                              params={{ countryCode: countryCode || "us", handle: collection.handle }}
-                              className="px-6 py-3 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 text-sm transition-colors"
-                            >
-                              {collection.title}
-                            </Link>
-                          </NavigationMenu.Link>
-                        ))}
-                      </div>
-                    </NavigationMenu.Content>
-                  </NavigationMenu.Item>
-                  
-                  <NavigationMenu.Item>
-                    <NavigationMenu.Link asChild>
-                      <a
-                        href={`${baseHref}/about`}
-                        className="text-neutral-700 hover:text-neutral-900 transition-colors text-sm py-2"
-                      >
-                        About
-                      </a>
-                    </NavigationMenu.Link>
-                  </NavigationMenu.Item>
-                </NavigationMenu.List>
-              </NavigationMenu.Root>
-            </div>
-
-            {/* Right: Utility Icons */}
-            <div className="flex items-center gap-x-6 h-full">
-              {/* Search */}
-              <PredictiveSearch />
-
-              {/* Account */}
-              <AccountDropdown />
-
-              {/* Cart */}
-              <CartDropdown />
-
-              {/* Mobile Menu */}
-              <Drawer>
-                <DrawerTrigger className="lg:hidden text-neutral-700 hover:text-neutral-900">
-                  <EllipsisHorizontal className="w-6 h-6" />
-                </DrawerTrigger>
-                <DrawerContent side="left">
-                  <DrawerHeader>
-                    <DrawerTitle className="uppercase font-display text-lg tracking-wide">Menu</DrawerTitle>
-                  </DrawerHeader>
-                  <div className="flex flex-col py-4">
-                    {/* Tops */}
-                    {topsCategory && (
-                      <>
-                        <div className="px-6 py-4 text-neutral-900 text-base font-semibold uppercase tracking-wide">
-                          Tops
-                        </div>
-                        <div className="flex flex-col">
-                          <DrawerClose asChild>
-                            <Link
-                              to="/$countryCode/categories/$handle"
-                              params={{ countryCode: countryCode || "us", handle: topsCategory.handle }}
-                              className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors font-semibold"
-                            >
-                              All Tops
-                            </Link>
-                          </DrawerClose>
-                          {topsCategory.category_children?.map((subcategory) => (
-                            <DrawerClose key={subcategory.id} asChild>
-                              <Link
-                                to="/$countryCode/categories/$handle"
-                                params={{ countryCode: countryCode || "us", handle: subcategory.handle }}
-                                className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors"
-                              >
-                                {subcategory.name}
-                              </Link>
-                            </DrawerClose>
-                          ))}
-                        </div>
-                      </>
-                    )}
-
-                    {/* Bottoms */}
-                    {bottomsCategory && (
-                      <>
-                        <div className="px-6 py-4 text-neutral-900 text-base font-semibold uppercase tracking-wide">
-                          Bottoms
-                        </div>
-                        <div className="flex flex-col">
-                          <DrawerClose asChild>
-                            <Link
-                              to="/$countryCode/categories/$handle"
-                              params={{ countryCode: countryCode || "us", handle: bottomsCategory.handle }}
-                              className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors font-semibold"
-                            >
-                              All Bottoms
-                            </Link>
-                          </DrawerClose>
-                          {bottomsCategory.category_children?.map((subcategory) => (
-                            <DrawerClose key={subcategory.id} asChild>
-                              <Link
-                                to="/$countryCode/categories/$handle"
-                                params={{ countryCode: countryCode || "us", handle: subcategory.handle }}
-                                className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors"
-                              >
-                                {subcategory.name}
-                              </Link>
-                            </DrawerClose>
-                          ))}
-                        </div>
-                      </>
-                    )}
-
-                    {/* Collections */}
-                    <div className="px-6 py-4 text-neutral-900 text-base font-semibold uppercase tracking-wide">
-                      Collections
-                    </div>
-                    <div className="flex flex-col">
-                      <DrawerClose asChild>
-                        <Link
-                          to="/$countryCode/store"
-                          params={{ countryCode: countryCode || "us" }}
-                          className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors font-semibold"
-                        >
-                          Shop All
-                        </Link>
-                      </DrawerClose>
-                      {collections?.map((collection) => (
-                        <DrawerClose key={collection.id} asChild>
-                          <Link
-                            to="/$countryCode/collections/$handle"
-                            params={{ countryCode: countryCode || "us", handle: collection.handle }}
-                            className="px-10 py-3 text-neutral-600 hover:bg-sand-50 transition-colors"
-                          >
-                            {collection.title}
-                          </Link>
-                        </DrawerClose>
                       ))}
                     </div>
+                  </NavigationMenu.Content>
+                </NavigationMenu.Item>
 
-                    {/* About */}
-                    <DrawerClose asChild>
-                      <a
-                        href={`${baseHref}/about`}
-                        className="px-6 py-4 text-neutral-900 text-base font-semibold uppercase tracking-wide hover:bg-sand-50"
-                      >
-                        About
-                      </a>
-                    </DrawerClose>
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link asChild>
+                    <a href={`${baseHref}/services`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      {t.nav.services}
+                    </a>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
 
-                    {/* Account */}
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link asChild>
+                    <a href={`${baseHref}/gallery`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      {t.nav.gallery}
+                    </a>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link asChild>
+                    <a href={`${baseHref}/about`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      {t.nav.about}
+                    </a>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+
+                <NavigationMenu.Item>
+                  <NavigationMenu.Link asChild>
+                    <a href={`${baseHref}/contact`} className="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors">
+                      {t.nav.contact}
+                    </a>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+              </NavigationMenu.List>
+            </NavigationMenu.Root>
+
+            {/* Right icons */}
+            <div className="flex items-center gap-2">
+              <PredictiveSearch />
+              <AccountDropdown />
+              <CartDropdown />
+              <Drawer>
+                <DrawerTrigger className="lg:hidden text-neutral-700 hover:text-brand-700 p-2">
+                  <EllipsisHorizontal className="w-6 h-6" />
+                </DrawerTrigger>
+                <DrawerContent side="right">
+                  <DrawerHeader>
+                    <DrawerTitle className="font-display font-bold text-lg text-brand-700">GEMY TECH</DrawerTitle>
+                  </DrawerHeader>
+                  <div className="flex flex-col py-2">
                     <DrawerClose asChild>
-                      <a
-                        href={`${baseHref}/account`}
-                        className="px-6 py-4 text-neutral-900 text-base font-semibold uppercase tracking-wide hover:bg-sand-50"
-                      >
-                        Account
-                      </a>
+                      <Link to="/$countryCode" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.home}</Link>
                     </DrawerClose>
+                    <DrawerClose asChild>
+                      <Link to="/$countryCode/store" params={{ countryCode: countryCode || "us" }} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.products}</Link>
+                    </DrawerClose>
+                    {categories?.map((cat) => (
+                      <DrawerClose key={cat.id} asChild>
+                        <Link to="/$countryCode/categories/$handle" params={{ countryCode: countryCode || "us", handle: cat.handle }} className="px-10 py-2.5 text-sm text-neutral-600 hover:bg-brand-50">{cat.name}</Link>
+                      </DrawerClose>
+                    ))}
+                    <DrawerClose asChild>
+                      <a href={`${baseHref}/services`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.services}</a>
+                    </DrawerClose>
+                    <DrawerClose asChild>
+                      <a href={`${baseHref}/gallery`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.gallery}</a>
+                    </DrawerClose>
+                    <DrawerClose asChild>
+                      <a href={`${baseHref}/about`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.about}</a>
+                    </DrawerClose>
+                    <DrawerClose asChild>
+                      <a href={`${baseHref}/contact`} className="px-6 py-3.5 text-neutral-800 font-medium hover:bg-brand-50">{t.nav.contact}</a>
+                    </DrawerClose>
+                    <div className="px-6 py-3 border-t border-neutral-100 mt-2 flex items-center gap-4">
+                      <button onClick={toggleLanguage} className="text-sm text-brand-600 font-medium">{lang === "ar" ? "English" : "العربية"}</button>
+                    </div>
                   </div>
                 </DrawerContent>
               </Drawer>

@@ -31,7 +31,8 @@ export const Route = createRootRouteWithContext<{
       { rel: "stylesheet", href: appCss },
     ],
     meta: [
-      { title: "Medusa Storefront" },
+      { title: "جيمي تك GEMY TECH - ماكينات تصوير وطباعة" },
+      { name: "description", content: "متخصصون في بيع وصيانة ماكينات تصوير المستندات والطابعات الديجيتال وماكينات اللوحات الهندسية بأحدث التقنيات." },
       { charSet: "UTF-8" },
       {
         name: "viewport",
@@ -48,7 +49,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext()
 
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>

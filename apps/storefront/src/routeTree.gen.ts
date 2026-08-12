@@ -20,10 +20,12 @@ import { Route as CountryCodeIndexRouteImport } from './routes/$countryCode/inde
 import { Route as CountryCodeTermsRouteImport } from './routes/$countryCode/terms'
 import { Route as CountryCodeStoreRouteImport } from './routes/$countryCode/store'
 import { Route as CountryCodeShippingRouteImport } from './routes/$countryCode/shipping'
+import { Route as CountryCodeServicesRouteImport } from './routes/$countryCode/services'
 import { Route as CountryCodeReturnsRouteImport } from './routes/$countryCode/returns'
 import { Route as CountryCodePrivacyRouteImport } from './routes/$countryCode/privacy'
 import { Route as CountryCodePaymentsRouteImport } from './routes/$countryCode/payments'
 import { Route as CountryCodeOurStoryRouteImport } from './routes/$countryCode/our-story'
+import { Route as CountryCodeGalleryRouteImport } from './routes/$countryCode/gallery'
 import { Route as CountryCodeFaqRouteImport } from './routes/$countryCode/faq'
 import { Route as CountryCodeContactRouteImport } from './routes/$countryCode/contact'
 import { Route as CountryCodeCheckoutRouteImport } from './routes/$countryCode/checkout'
@@ -94,6 +96,11 @@ const CountryCodeShippingRoute = CountryCodeShippingRouteImport.update({
   path: '/shipping',
   getParentRoute: () => CountryCodeRoute,
 } as any)
+const CountryCodeServicesRoute = CountryCodeServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => CountryCodeRoute,
+} as any)
 const CountryCodeReturnsRoute = CountryCodeReturnsRouteImport.update({
   id: '/returns',
   path: '/returns',
@@ -112,6 +119,11 @@ const CountryCodePaymentsRoute = CountryCodePaymentsRouteImport.update({
 const CountryCodeOurStoryRoute = CountryCodeOurStoryRouteImport.update({
   id: '/our-story',
   path: '/our-story',
+  getParentRoute: () => CountryCodeRoute,
+} as any)
+const CountryCodeGalleryRoute = CountryCodeGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => CountryCodeRoute,
 } as any)
 const CountryCodeFaqRoute = CountryCodeFaqRouteImport.update({
@@ -206,10 +218,12 @@ export interface FileRoutesByFullPath {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
   '/$countryCode/returns': typeof CountryCodeReturnsRoute
+  '/$countryCode/services': typeof CountryCodeServicesRoute
   '/$countryCode/shipping': typeof CountryCodeShippingRoute
   '/$countryCode/store': typeof CountryCodeStoreRoute
   '/$countryCode/terms': typeof CountryCodeTermsRoute
@@ -235,10 +249,12 @@ export interface FileRoutesByTo {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
   '/$countryCode/returns': typeof CountryCodeReturnsRoute
+  '/$countryCode/services': typeof CountryCodeServicesRoute
   '/$countryCode/shipping': typeof CountryCodeShippingRoute
   '/$countryCode/store': typeof CountryCodeStoreRoute
   '/$countryCode/terms': typeof CountryCodeTermsRoute
@@ -267,10 +283,12 @@ export interface FileRoutesById {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
   '/$countryCode/returns': typeof CountryCodeReturnsRoute
+  '/$countryCode/services': typeof CountryCodeServicesRoute
   '/$countryCode/shipping': typeof CountryCodeShippingRoute
   '/$countryCode/store': typeof CountryCodeStoreRoute
   '/$countryCode/terms': typeof CountryCodeTermsRoute
@@ -300,10 +318,12 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
     | '/$countryCode/returns'
+    | '/$countryCode/services'
     | '/$countryCode/shipping'
     | '/$countryCode/store'
     | '/$countryCode/terms'
@@ -329,10 +349,12 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
     | '/$countryCode/returns'
+    | '/$countryCode/services'
     | '/$countryCode/shipping'
     | '/$countryCode/store'
     | '/$countryCode/terms'
@@ -360,10 +382,12 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
     | '/$countryCode/returns'
+    | '/$countryCode/services'
     | '/$countryCode/shipping'
     | '/$countryCode/store'
     | '/$countryCode/terms'
@@ -466,6 +490,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCodeShippingRouteImport
       parentRoute: typeof CountryCodeRoute
     }
+    '/$countryCode/services': {
+      id: '/$countryCode/services'
+      path: '/services'
+      fullPath: '/$countryCode/services'
+      preLoaderRoute: typeof CountryCodeServicesRouteImport
+      parentRoute: typeof CountryCodeRoute
+    }
     '/$countryCode/returns': {
       id: '/$countryCode/returns'
       path: '/returns'
@@ -492,6 +523,13 @@ declare module '@tanstack/react-router' {
       path: '/our-story'
       fullPath: '/$countryCode/our-story'
       preLoaderRoute: typeof CountryCodeOurStoryRouteImport
+      parentRoute: typeof CountryCodeRoute
+    }
+    '/$countryCode/gallery': {
+      id: '/$countryCode/gallery'
+      path: '/gallery'
+      fullPath: '/$countryCode/gallery'
+      preLoaderRoute: typeof CountryCodeGalleryRouteImport
       parentRoute: typeof CountryCodeRoute
     }
     '/$countryCode/faq': {
@@ -618,10 +656,12 @@ interface CountryCodeRouteChildren {
   CountryCodeCheckoutRoute: typeof CountryCodeCheckoutRoute
   CountryCodeContactRoute: typeof CountryCodeContactRoute
   CountryCodeFaqRoute: typeof CountryCodeFaqRoute
+  CountryCodeGalleryRoute: typeof CountryCodeGalleryRoute
   CountryCodeOurStoryRoute: typeof CountryCodeOurStoryRoute
   CountryCodePaymentsRoute: typeof CountryCodePaymentsRoute
   CountryCodePrivacyRoute: typeof CountryCodePrivacyRoute
   CountryCodeReturnsRoute: typeof CountryCodeReturnsRoute
+  CountryCodeServicesRoute: typeof CountryCodeServicesRoute
   CountryCodeShippingRoute: typeof CountryCodeShippingRoute
   CountryCodeStoreRoute: typeof CountryCodeStoreRoute
   CountryCodeTermsRoute: typeof CountryCodeTermsRoute
@@ -640,10 +680,12 @@ const CountryCodeRouteChildren: CountryCodeRouteChildren = {
   CountryCodeCheckoutRoute: CountryCodeCheckoutRoute,
   CountryCodeContactRoute: CountryCodeContactRoute,
   CountryCodeFaqRoute: CountryCodeFaqRoute,
+  CountryCodeGalleryRoute: CountryCodeGalleryRoute,
   CountryCodeOurStoryRoute: CountryCodeOurStoryRoute,
   CountryCodePaymentsRoute: CountryCodePaymentsRoute,
   CountryCodePrivacyRoute: CountryCodePrivacyRoute,
   CountryCodeReturnsRoute: CountryCodeReturnsRoute,
+  CountryCodeServicesRoute: CountryCodeServicesRoute,
   CountryCodeShippingRoute: CountryCodeShippingRoute,
   CountryCodeStoreRoute: CountryCodeStoreRoute,
   CountryCodeTermsRoute: CountryCodeTermsRoute,

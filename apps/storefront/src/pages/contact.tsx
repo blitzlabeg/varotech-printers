@@ -1,189 +1,82 @@
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useTranslation } from "@/lib/i18n/context"
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  })
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+  const { t } = useTranslation()
+  const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setStatus("loading")
-    
-    // Placeholder - would connect to actual contact form service
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    setStatus("success")
-    
-    // Reset form
-    setFormData({ name: "", email: "", subject: "", message: "" })
-    setTimeout(() => setStatus("idle"), 3000)
-  }
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
+  if (submitted) {
+    return (
+      <div className="min-h-screen pt-32 bg-neutral-50">
+        <div className="content-container max-w-lg mx-auto text-center py-20">
+          <div className="text-6xl mb-6">✅</div>
+          <h2 className="text-2xl font-display font-bold text-neutral-900 mb-3">تم إرسال رسالتك بنجاح</h2>
+          <p className="text-neutral-600 mb-6">سنتواصل معك في أقرب وقت ممكن</p>
+          <button onClick={() => setSubmitted(false)} className="text-brand-600 font-medium hover:text-brand-700">
+            إرسال رسالة أخرى
+          </button>
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <div className="content-container pt-32 pb-16">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-display font-semibold text-neutral-900 mb-4 tracking-tight">
-              Get in Touch
-            </h1>
-            <p className="text-lg text-neutral-600">
-              We'd love to hear from you. Send us a message and we'll respond as
-              soon as possible.
-            </p>
+    <div className="min-h-screen pt-32 bg-neutral-50">
+      <div className="content-container py-12">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-neutral-900">اتصل بنا</h1>
+          <p className="text-neutral-600 mt-3">نحن هنا لخدمتك - تواصل معنا في أي وقت</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Contact info */}
+          <div className="space-y-4">
+            {[
+              { icon: "📞", title: "اتصل بنا", value: "+201101017272" },
+              { icon: "📧", title: "البريد الإلكتروني", value: "info@gemytech.com" },
+              { icon: "📍", title: "العنوان", value: "جمهورية مصر العربية" },
+              { icon: "🕐", title: "ساعات العمل", value: "السبت - الخميس: 9 ص - 6 م" },
+            ].map((c) => (
+              <div key={c.title} className="bg-white rounded-xl p-6 border border-neutral-100 flex items-center gap-4">
+                <div className="text-2xl">{c.icon}</div>
+                <div>
+                  <div className="text-sm text-neutral-500">{c.title}</div>
+                  <div className="font-semibold text-neutral-900">{c.value}</div>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div className="bg-white border border-neutral-200 p-8">
-              <h2 className="text-xl font-display font-semibold text-neutral-900 mb-6 uppercase tracking-wide">
-                Send a Message
-              </h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-semibold text-neutral-900 mb-2 uppercase tracking-wide"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-neutral-300 bg-white focus:outline-none focus:border-neutral-900 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-semibold text-neutral-900 mb-2 uppercase tracking-wide"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-neutral-300 bg-white focus:outline-none focus:border-neutral-900 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-sm font-semibold text-neutral-900 mb-2 uppercase tracking-wide"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-neutral-300 bg-white focus:outline-none focus:border-neutral-900 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-semibold text-neutral-900 mb-2 uppercase tracking-wide"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-4 py-3 border border-neutral-300 bg-white focus:outline-none focus:border-neutral-900 transition-colors resize-none"
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={status === "loading" || status === "success"}
-                  className="w-full bg-neutral-900 text-white py-4 hover:bg-neutral-800 transition-colors uppercase text-sm font-semibold tracking-wider disabled:opacity-50"
-                >
-                  {status === "loading" && "Sending..."}
-                  {status === "success" && "Message Sent!"}
-                  {(status === "idle" || status === "error") && "Send Message"}
-                </Button>
-
-                {status === "success" && (
-                  <p className="text-sm text-green-600 text-center">
-                    Thank you for your message! We'll get back to you soon.
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="text-sm text-red-600 text-center">
-                    Something went wrong. Please try again.
-                  </p>
-                )}
-              </form>
-            </div>
-
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div className="bg-white border border-neutral-200 p-8">
-                <h3 className="text-lg font-display font-semibold text-neutral-900 mb-4 uppercase tracking-wide">
-                  Customer Service
-                </h3>
-                <div className="space-y-3 text-neutral-700">
-                  <p>
-                    <strong>Email:</strong> hello@essentials.com
-                  </p>
-                  <p>
-                    <strong>Hours:</strong> Monday - Friday, 9am - 6pm EST
-                  </p>
-                  <p className="text-sm text-neutral-600 mt-4">
-                    We typically respond within 24 hours during business days.
-                  </p>
-                </div>
+          {/* Form */}
+          <div className="lg:col-span-2 bg-white rounded-xl p-8 border border-neutral-100">
+            <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true) }} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Field label={t.common.name} type="text" placeholder="اسمك الكامل" />
+                <Field label={t.common.email} type="email" placeholder="you@example.com" />
+                <Field label={t.common.phone} type="tel" placeholder="+20 1xx xxx xxxx" />
+                <Field label={t.common.subject} type="text" placeholder="الموضوع" />
               </div>
-
-              <div className="bg-white border border-neutral-200 p-8">
-                <h3 className="text-lg font-display font-semibold text-neutral-900 mb-4 uppercase tracking-wide">
-                  Press Inquiries
-                </h3>
-                <div className="space-y-3 text-neutral-700">
-                  <p>
-                    <strong>Email:</strong> press@essentials.com
-                  </p>
-                  <p className="text-sm text-neutral-600 mt-4">
-                    For media and partnership opportunities.
-                  </p>
-                </div>
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-neutral-700">{t.common.message}</label>
+                <textarea rows={5} placeholder="اكتب رسالتك هنا..." className="w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20 resize-none" />
               </div>
-            </div>
+              <button type="submit" className="w-full md:w-auto bg-brand-700 text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-brand-600 transition-colors">
+                {t.common.send}
+              </button>
+            </form>
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+function Field({ label, type, placeholder }: { label: string; type: string; placeholder: string }) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-medium text-neutral-700">{label}</label>
+      <input type={type} placeholder={placeholder} className="w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20" />
     </div>
   )
 }

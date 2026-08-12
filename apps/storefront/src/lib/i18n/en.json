@@ -1,0 +1,69 @@
+{
+  "site": {
+    "title": "GEMY TECH - Copiers & Printers",
+    "tagline": "Sales & maintenance of document copiers and printers"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "products": "Products",
+    "spareParts": "Spare Parts",
+    "inks": "Inks",
+    "services": "After-Sales Services",
+    "salesSystems": "Sales Systems",
+    "gallery": "Gallery",
+    "contact": "Contact Us",
+    "jobs": "Jobs",
+    "suppliers": "Suppliers",
+    "cart": "Shopping Cart",
+    "checkout": "Checkout",
+    "requestPrice": "Request Price",
+    "login": "Login"
+  },
+  "hero": {
+    "badge": "Authorized Dealer",
+    "title1": "Copiers & Printers",
+    "title2": "at the best prices",
+    "description": "Specialists in sales and maintenance of document copiers, digital printers, and engineering plotters with the latest technology.",
+    "cta1": "Browse Products",
+    "cta2": "Contact Us"
+  },
+  "home": {
+    "featured": "Featured Products",
+    "latest": "Latest Products",
+    "categories": "Categories",
+    "categoriesDesc": "Browse all categories",
+    "whyUs": "Why Choose GEMY TECH?",
+    "why1Title": "Extensive Experience",
+    "why1Desc": "Years of experience in copiers and printers",
+    "why2Title": "Competitive Prices",
+    "why2Desc": "Best prices in the Egyptian market",
+    "why3Title": "Full Technical Support",
+    "why3Desc": "After-sales service and periodic maintenance",
+    "why4Title": "Real Warranty",
+    "why4Desc": "Warranty on all machines",
+    "contactNow": "Contact Us Now"
+  },
+  "footer": {
+    "about": "About Us",
+    "quickLinks": "Quick Links",
+    "products": "Products",
+    "services": "Services",
+    "contact": "Contact",
+    "description": "Specialists in sales and maintenance of all types of document copiers and printers",
+    "rights": "All rights reserved",
+    "callUs": "Call Us"
+  },
+  "common": {
+    "addToCart": "Add to Cart",
+    "viewAll": "View All",
+    "readMore": "Read More",
+    "send": "Send",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "subject": "Subject",
+    "loading": "Loading..."
+  }
+}
